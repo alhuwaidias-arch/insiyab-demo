@@ -124,3 +124,28 @@
   .svc-cta{flex-direction:column; align-items:stretch}
   .svc-cta .svc-acts .btn{flex:1 1 auto; text-align:center}
 }
+
+/* الجوال: شريط التبويبات السبعة كان يفرض عرضًا ثابتًا (≈645px) فيسبّب تمريرًا أفقيًّا.
+   يُقلب إلى شريط قابل للتمرير أفقيًّا وحده، بلا فاصل نصّي. */
+@media (max-width:820px){
+  .app2{overflow-x:hidden}
+  .app2 .tabs{
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+    padding:0 8px;
+  }
+  .app2 .tabs button{flex:0 0 auto; padding:0 11px; font-size:13px; white-space:nowrap}
+  .app2 .tabs .spacer{display:none}
+  .app2 .top{flex-wrap:wrap; gap:8px; padding:0 12px}
+  /* الشريط العلوي صفّه 62px ثابت؛ شارات الشبكة تتجاوزه فتُخفى على الجوال (أرقامها في نصّ الصفحة) */
+  .app2 .chips{display:none}
+  .app2 .clock{padding-inline-end:4px}
+  .app2 .clock b{font-size:16px}
+  .app2 .brand small{display:none}
+  .app2 .logo{margin-inline-start:8px; padding-inline-start:8px}
+  .app2 .logo img{height:26px}
+  .svc-try{grid-template-columns:1fr}
+}
+
+/* تبويب الخدمة: شريط «ما نحاول عمله» يخصّ الواقعة لا الخدمة، فلا يُعرض في صدر العرض الخدمي */
+.app2.svc-mode .prob{display:none}
