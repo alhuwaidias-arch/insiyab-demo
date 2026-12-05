@@ -13,7 +13,7 @@
       how: ["الممر يُغلق عند التقاطع المزدحم كاملًا.",
             "كل الحركة تُحوَّل إلى طريق الأمير تركي والمحيط."],
       v: "مرفوض", cls: "bad",
-      verdict: "أغلى الخيارات: +{{CVH}} ساعة زمن رحلة مضافة على نافذة الذروة"
+      verdict: "أغلى الخيارات: +{{CVH}} مركبة‑ساعة تأخير مضاف على نافذة الذروة"
     },
     detour: {
       t: "توسعة الشوارع المجاورة",
@@ -34,7 +34,7 @@
       how: ["لا مسار يُغلق: المحور مقسوم حارتين لكل اتجاه على مقطع الأعمال وحده.",
             "المتقاطع يبقى عاملًا، والحركة تمرّ على المحور نفسه."],
       v: "المُطبَّق", cls: "ok",
-      verdict: "{{WSH}}% من كلفة الإغلاق؛ وفرقها عن خط الأساس داخل تفاوت التشغيلات"
+      verdict: "{{WSH}} دقيقة عن خط الأساس — داخل تفاوت التشغيلات، فلا يُعلن أثر"
     }
   };
 
@@ -49,14 +49,14 @@
   function armCard(id, a, d, idx) {
     var m = AR[id], base = d.arms.baseline;
     var BIG = {
-      closure: ["+" + num(d.display.closure_vh), "ساعة تأخير — مقابل خط الأساس السالك"],
+      closure: ["+" + num(d.display.closure_vh), "مركبة‑ساعة تأخير مضاف — صافيها " + num(d.display.closure_net) + " بعد استرداد على شوارع بديلة"],
       detour:  [dur("detour") + " دقيقة", "زمن الرحلة — الأساس " + d.arms.baseline.dur_min.toFixed(0) +
                 " د، والإغلاق الكامل " + d.arms.closure.dur_min.toFixed(0) + " د: التوسعة تنقل الوقوف ولا تُلغيه"],
       uturn:   [dur("uturn") + " دقيقة", (isFinite((d.arms.uturn || {}).dur_min)
                 ? "زمن الرحلة — +" + (d.arms.uturn.dur_min - d.arms.baseline.dur_min).toFixed(0) +
                   " د عن خط الأساس: أسوأ الخيارات"
                 : "قيد القياس على العتبة نفسها (600 ث)")],
-      works:   ["+" + num(d.display.works_vh), "ساعة تأخير — " + d.display.works_share_pct + "% من كلفة الإغلاق"]
+      works:   ["+" + d.arms.works.d_min.toFixed(1) + " دقيقة", "زمن الرحلة عن خط الأساس — داخل تفاوت التشغيلات (" + "±" + d.arms.works.dur_sd.toFixed(1) + ")"]
     };
     var ok = a && isFinite(a.dur_min);
     var netTxt = ok ? BIG[id][0] : "—";
@@ -135,7 +135,7 @@
         .replace("{{DET}}", dur("detour"))
         .replace("{{CLO}}", d.arms.closure.dur_min.toFixed(0))
         .replace("{{UT}}", dur("uturn"))
-        .replace("{{WSH}}", d.display.works_share_pct);
+        .replace("{{WSH}}", d.arms.works.d_min.toFixed(1));
     };
     for (var k in AR) { AR[k].verdict = fill(AR[k].verdict); }
     var base = arms.baseline, w = arms.works, c = arms.closure;
@@ -145,7 +145,7 @@
     if (pill) pill.textContent = num(arms.baseline.n) + " تشغيلات لكل حل · " + num(d.test.trips) + " رحلة · خط الأساس سالك بلا أعمال";
 
     /* أرقام الرسم الرابع في صفحة الخرائط (نفس المصدر) */
-    var m4 = { "m4-cost": d.display.works_vh, "m4-share": d.display.works_share_pct,
+    var m4 = { "m4-cost": w.d_min.toFixed(1), "m4-share": c.d_min.toFixed(1),
                "m4-closure": num(d.display.closure_vh), "m4-edges": num(w.edges_hit),
                "m4-edges-total": num(w.edges_total), "m4-top3": w.top3_share };
     Object.keys(m4).forEach(function (id) {
@@ -184,22 +184,22 @@
     if (md) {
       md.innerHTML =
         '<div class="mgrid">' +
-        '<div><b class="ltr">' + num(d.display.closure_vh) + "</b><i>ساعة تأخير — الإغلاق الكامل</i></div>" +
-        '<div><b class="ltr">' + num(d.display.works_vh) + "</b><i>ساعة تأخير — المُطبَّق على الأرض</i></div>" +
-        '<div><b class="ltr">' + d.display.works_share_pct + "%</b><i>حصة المُطبَّق من كلفة الإغلاق</i></div>" +
+        '<div><b class="ltr">' + num(d.display.closure_vh) + "</b><i>مركبة‑ساعة تأخير مضاف — الإغلاق الكامل</i></div>" +
+        '<div><b class="ltr">+' + w.d_min.toFixed(1) + " د</b><i>زمن الرحلة — المُطبَّق على الأرض</i></div>" +
+        '<div><b class="ltr">+' + c.d_min.toFixed(1) + " د</b><i>زمن الرحلة — الإغلاق الكامل</i></div>" +
         "</div>" +
         "<p>خط الأساس هو <b>الطريق سالكًا بلا أعمال</b>: " + base.dur_min.toFixed(0) + " دقيقة للرحلة. " +
         "عليه نقيس كل حل: الإغلاق الكامل يرفعها إلى " + c.dur_min.toFixed(0) + " دقيقة، " +
         "والمُطبَّق على الأرض (حارتان لكل اتجاه) يرفعها إلى " + w.dur_min.toFixed(0) + " دقيقة فقط.</p>" +
         "<p><b>ولا يُدَّعى أنه أسرع:</b> حارتان ليستا أسرع من أربع؛ الفرق عن خط الأساس " +
         (w.d_min >= 0 ? "+" : "") + w.d_min.toFixed(1) + " دقيقة للرحلة — أصغر من تفاوت التشغيلات نفسه، أي أن التضييق " +
-        "<b>لا يكلّف شيئًا يُقاس</b>، والسعة ليست القيد (الإشغال نحو 61%).</p>" +
+        "<b>لا يكلّف شيئًا يُقاس</b>، ولا ادّعاء بعدها بأن السعة قيد أو ليست قيدًا.</p>" +
         '<p class="mnote">والتأخير يبقى في مكانه: ' + w.top3_share + "% من تأخير المُطبَّق في ثلاثة شوارع، " +
         "مقابل " + c.top3_share + "% في الإغلاق الكامل.</p>" +
         '<p class="msrc">المصدر: runs/results.csv · runs/damage_closure300.edges.csv · runs/damage_works300.edges.csv</p>' +
         '<div class="cmp"><span></span><b>الإغلاق الكامل</b><b>المُطبَّق على الأرض</b>' +
         '<span>زمن الرحلة</span><b class="ltr">' + c.dur_min.toFixed(0) + ' د</b><b class="ltr">' + w.dur_min.toFixed(1) + ' د</b>' +
-        '<span>التأخير (ساعة)</span><b class="ltr">+' + num(d.display.closure_vh) + '</b><b class="ltr">+' + num(d.display.works_vh) + '</b>' +
+        '<span>تأخير مضاف (مركبة‑ساعة)</span><b class="ltr">+' + num(d.display.closure_vh) + '</b><b class="ltr">—</b>' +
         '<span>أضلاع تأثّرت</span><b class="ltr">' + num(c.edges_hit) + '</b><b class="ltr">' + num(w.edges_hit) + '</b></div>' +
         streetTable("works", w, d);
     }
@@ -222,11 +222,10 @@
     var bn = document.getElementById("sol-banner");
     if (bn) {
       bn.innerHTML = '<b>الخلاصة:</b> المُطبَّق على الأرض (حارتان لكل اتجاه) يكلّف ' +
-        '<span class="ltr">+' + num(d.display.works_vh) + '</span> ساعة تأخير في الذروة — ' +
-        '<span class="ltr">' + d.display.works_share_pct + '%</span> من الإغلاق الكامل ' +
-        '(<span class="ltr">+' + num(d.display.closure_vh) + '</span> ساعة)، والتحويلة تعادله والدوران الإجباري أبطأ منه. ' +
-        'أي أن الوضع الحالي يوفّر <span class="ltr">' + num(d.display.closure_vh - d.display.works_vh) + '</span> ساعة ' +
-        'مقارنة بالإغلاق الكامل — وأغلى ما فيه أنه واقع لا تقدير.';
+        '<span class="ltr">+' + w.d_min.toFixed(1) + '</span> دقيقة زمن رحلة — داخل تفاوت التشغيلات — ' +
+        'مقابل <span class="ltr">+' + c.d_min.toFixed(1) + '</span> دقيقة للإغلاق الكامل ' +
+        '(<span class="ltr">+' + num(d.display.closure_vh) + '</span> مركبة‑ساعة تأخير مضاف)، ' +
+        'والتحويلة تعادله والدوران الإجباري أبطأ منه — وأغلى ما في المُطبَّق أنه واقع لا تقدير.';
     }
 
     /* المُطبَّق: كيف يعمل */
@@ -237,8 +236,9 @@
         '<span class="v v-ok">' + AR.works.v + "</span></div>" +
         '<ol class="chosen-steps">' +
         "<li><b>ما يحدث:</b> لا يُغلق أي مسار. المحور على مقطع الأعمال يصير حارتين لكل اتجاه بدل أربع.</li>" +
-        "<li><b>الأثر المقيس:</b> +" + d.display.works_vh + " ساعة تأخير على نافذة الذروة، وزمن الرحلة " +
-        w.dur_min.toFixed(0) + " دقيقة بدل " + base.dur_min.toFixed(0) + " في خط الأساس.</li>" +
+        "<li><b>الأثر المقيس:</b> زمن الرحلة " + w.dur_min.toFixed(0) + " دقيقة بدل " +
+        base.dur_min.toFixed(0) + " في خط الأساس (+" + w.d_min.toFixed(1) + " دقيقة) — داخل تفاوت التشغيلات ±" +
+        w.dur_sd.toFixed(1) + "، فلا يُعلن أثر.</li>" +
         "<li><b>لماذا هو الأرخص المتاح:</b> التأخير محصور في " + num(w.edges_hit) + " ضلعًا من " +
         num(w.edges_total) + "، و" + w.top3_share + "% منه في ثلاثة شوارع — ما يجعل المعالجة ممكنة.</li>" +
         "</ol>" +
@@ -253,14 +253,14 @@
     var rc = document.getElementById("sol-recs");
     if (rc) {
       var recs = [
-        ["لا تُغلق الممر كاملًا", "الفارق مقيس: " + num(d.display.closure_vh - d.display.works_vh) +
-         " ساعة تأخير أقل في الذروة مع التضييق. الإغلاق الكامل يبقى سيناريو طوارئ لا خطة.", "شرط: قرار موثّق للطوارئ"],
+        ["لا تُغلق الممر كاملًا", "الفارق مقيس: +" + w.d_min.toFixed(1) + " دقيقة مع التضييق مقابل +" +
+         c.d_min.toFixed(1) + " للإغلاق الكامل. الإغلاق الكامل يبقى سيناريو طوارئ لا خطة.", "شرط: قرار موثّق للطوارئ"],
         ["عالج الثلاثة لا الشبكة", w.top3_share + "% من التأخير في ثلاثة شوارع. معالجة تلك النقاط " +
-         "أرخص من أي توسعة، وهي التي تجعل الـ" + num(d.display.works_vh) + " ساعة قابلة للخفض.", "شرط: قياس بعد المعالجة"],
+         "أرخص من أي توسعة، ومعالجتها تخفض بقية التأخير في الشبكة.", "شرط: قياس بعد المعالجة"],
         ["أعلن البديل قبل البدء", "التأخير ينتقل ولا يختفي: " + d.display.stays_pct +
          " منه يبقى داخل الشبكة. الإعلان والمسار البديل على بلدي شرط نجاح لا تحسين.", "شرط: لافتات ومسار بديل"],
         ["قِس بعد التنفيذ بالمعيار نفسه", "ساعات التأخير على الشبكة مقابل خط الأساس " + base.dur_min.toFixed(1) +
-         " دقيقة للرحلة. فرق يتجاوز 5% يعني أن التضييق لم يُطبَّق كما قِسناه.", "شرط: تقرير بعد أسبوعين"],
+         " دقيقة للرحلة؛ فرق يتجاوز تفاوت التشغيلات يعني أن التضييق لم يُطبَّق كما قِسناه.", "شرط: تقرير بعد أسبوعين"],
         ["لا تعتمد التوسعة ولا الدوران",
          "التوسعة تعطي " + dur("detour") + " د للرحلة مقابل " + d.arms.closure.dur_min.toFixed(0) +
          " د للإغلاق؛ " + (isFinite((d.arms.uturn || {}).dur_min)

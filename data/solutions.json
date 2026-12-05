@@ -164,26 +164,23 @@
     }
   },
   "display": {
-    "added_vh": "1,408",
-    "closure_vh": 1408,
+    "closure_vh": 1985,
     "detour_vh": null,
     "uturn_vh": null,
-    "half_vh": "159",
     "detour_pct": "1%",
     "uturn_ratio": 1.6,
     "base_min": "26",
     "closure_min": "38",
     "extra_min": "+12",
     "extra_km": "3",
-    "works_vh": 159,
     "works_min": "+0.6",
-    "works_share_pct": 11,
     "stays_pct": "75%",
     "trips": "6,946",
     "cost_low_k": 45,
     "cost_high_k": 59,
     "labelled_threshold": "600 ث",
-    "_detour_vh_old": "1,408"
+    "closure_net": 1778,
+    "closure_relieved": 207
   },
   "paired": {
     "works": {
