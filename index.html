@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>انسياب · التوأم الرقمي الحركي — المرحلة الأولى: طريق أنس بن مالك</title>
-<meta name="description" content="المرحلة الأولى من التوأم الرقمي الحركي لمدينة الرياض: ممر أنس بن مالك يُقاس ميدانياً بمحاكاة SUMO، والمطابقة مقطعاً بمقطع هي أساس التوسّع إلى المدينة كاملة.">
+<title>انسياب · ديمو الخدمة — طريق أنس بن مالك: من القياس إلى القرار</title>
+<meta name="description" content="ديمو خدمة انسياب: قرار إغلاق تقاطع يقاس على شبكة محاكاة معايَرة بجلسة قياس ميدانية على طريق أنس بن مالك بالرياض — قياس، معايرة، بدائل، وقرار بالمقاييس نفسها.">
 <script>window.addEventListener("error",function(e){document.title="JSERR "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno;});</script>
 <link rel="stylesheet" href="assets/style.css?v=1b162a">
 <link rel="stylesheet" href="assets/ui.css?v=600a">
+<link rel="stylesheet" href="assets/service.css?v=1">
 </head>
 <body class="app2">
 
 <header class="top">
   <div class="brand">
     <span class="mark">⇄</span>
-    <div><b>انسياب</b><small>التوأم الرقمي الحركي — الرياض</small></div>
+    <div><b>انسياب</b><small>محاكاة قرارات الطرق على بيانات مقيسة — الرياض</small></div>
   </div>
   <div class="chips">
     <span class="chip live"><span class="dot"></span>محرك المحاكاة يعمل</span>
@@ -23,22 +24,23 @@
     <span class="chip">قياس ميداني <b class="ltr">14/11/2026</b></span>
     <span class="chip">عتبة النقل القسري <b class="ltr">600 ث</b></span>
     <span class="chip" title="وقت توليد نتائج الحلول">تحديث القياس <b class="ltr" id="chip-time">—</b></span>
-    <span class="chip">المرحلة الأولى من التوأم الرقمي</span>
+    <span class="chip">ديمو خدمة · واقعة مقيسة</span>
   </div>
   <div class="clock"><b class="ltr" id="clock">--:--:--</b><small>ساعة اللوحة — الرياض (UTC+3)</small></div>
-  <a class="logo" href="https://infiradeng.com" target="_blank" rel="noopener" aria-label="انفراد">
+  <a class="logo" href="https://infiradev.com" target="_blank" rel="noopener" aria-label="انفراد">
     <img src="assets/infirad-logo-w.png" alt="انفراد">
   </a>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" data-view="map" aria-selected="true">المحاكي الحي</button>
+  <button role="tab" data-view="service" aria-selected="true">الخدمة</button>
+  <button role="tab" data-view="map" aria-selected="false">المحاكي الحي</button>
   <button role="tab" data-view="solutions" aria-selected="false">الحلول المُحاكاة</button>
   <button role="tab" data-view="maps" aria-selected="false">الحلول على الخريطة</button>
   <button role="tab" data-view="trip" aria-selected="false">جولات طريق أنس</button>
   <button role="tab" data-view="validation" aria-selected="false">التحقق الميداني</button>
   <button role="tab" data-view="method" aria-selected="false">المنهجية والحدود</button>
-  <span class="spacer">الخيارات محصورة على طريق أنس بن مالك ومحيطه</span>
+  <span class="spacer">واقعة واحدة كاملة: طريق أنس بن مالك ومحيطه</span>
 </nav>
 
 <div class="prob">
@@ -50,8 +52,119 @@
 </div>
 
 <main>
+  <!-- ═══ الخدمة ═══ -->
+  <section class="view on" id="view-service">
+    <div class="svc-wrap">
+
+      <header class="svc-hero">
+        <p class="svc-kick">ديمو خدمة · واقعة واحدة كاملة</p>
+        <h1>قرار طريق واحد، مقيس على شبكة كاملة</h1>
+        <p class="svc-lead">
+          كل ما في هذه الواجهة مبني على جلسة قياس ميدانية على <b>طريق أنس بن مالك</b> بالرياض في
+          <b class="ltr">14/11/2026</b>: جهاز مثبّت في مركبة يسجّل الموقع والسرعة كل ثانية، والشبكة
+          التي تُطابَق عليها السجلات مستخرجة من شبكة الرياض نفسها (<b class="ltr edges-count">—</b> ضلعًا).
+        </p>
+        <p class="svc-lead">
+          السؤال الذي نجيب عنه هنا: إذا أُغلق تقاطع أنس مع الأمير تركي الأول، <b>أين يذهب التأخير؟</b>
+          كم يزيد على المحور؟ أي شوارع مجاورة تستقبل الضغط؟ وهل يوجد ترتيب أقل كلفة من الإغلاق الكامل؟
+        </p>
+        <div class="svc-acts">
+          <button class="btn primary" data-goto="map">افتح الخريطة الحيّة</button>
+          <button class="btn" data-goto="solutions">قارن البدائل</button>
+          <a class="btn ghost" href="https://infiradev.com/projects/insiyab/">صفحة الخدمة على موقع انفراد ←</a>
+        </div>
+      </header>
+
+      <h2 class="svc-h2">أربعة أسئلة نبيع الجواب عنها</h2>
+      <p class="svc-sub">هذا الديمو يشتغل على الثالثة. المنهجية نفسها على الثلاث الباقية، والفرق في البيانات المطلوبة وحجم الشبكة.</p>
+      <div class="svc-cards">
+        <article class="svc-card">
+          <span class="svc-n">01</span>
+          <h3>أين يقع الاختناق فعلًا؟</h3>
+          <p>خريطة تأخير على مستوى الضلع، وترتيب الشوارع التي تحمل الأثر — لا «المرور سيّئ»، بل رقم على شارع محدد.</p>
+          <dl>
+            <dt>المدخل</dt><dd>ممر مسمّى أو شكوى متكررة</dd>
+            <dt>المخرج</dt><dd>ترتيب أسباب ونقاط تدخل</dd>
+          </dl>
+        </article>
+        <article class="svc-card">
+          <span class="svc-n">02</span>
+          <h3>أي بديل أقل كلفة؟</h3>
+          <p>ثلاثة إلى خمسة أذرع على الطلب نفسه، تُقاس بالمقاييس نفسها: زمن الرحلة، التأخير، عدالة التوزيع.</p>
+          <dl>
+            <dt>المدخل</dt><dd>بدائل مطروحة أو قيد تصميمي</dd>
+            <dt>المخرج</dt><dd>مقارنة + توصية مكتوبة</dd>
+          </dl>
+        </article>
+        <article class="svc-card is-now">
+          <span class="svc-n">03 · هذا الديمو</span>
+          <h3>إن أُغلق، إلى أين ينتقل الضغط؟</h3>
+          <p>إغلاق تقاطع أو مقطع: التأخير المضاف، الشوارع المستقبلة، والتحويلة التي تسترد أقلّ قدر منه.</p>
+          <dl>
+            <dt>المدخل</dt><dd>نافذة الإغلاق وحدوده</dd>
+            <dt>المخرج</dt><dd>خطة تحويلة + تقدير أثر</dd>
+          </dl>
+        </article>
+        <article class="svc-card">
+          <span class="svc-n">04</span>
+          <h3>ماذا يضيف مشروع جديد على الشبكة؟</h3>
+          <p>الطلب المولَّد من تطوير عمراني أو مدخل جديد، وأثره على التقاطعات المجاورة، واشتراطات التخفيف.</p>
+          <dl>
+            <dt>المدخل</dt><dd>استخدامات المشروع وطاقته</dd>
+            <dt>المخرج</dt><dd>أثر + اشتراطات تخفيف</dd>
+          </dl>
+        </article>
+      </div>
+
+      <h2 class="svc-h2">دقة الجواب تتبع دقة البيانات — بلا مبالغة</h2>
+      <p class="svc-sub">المنهجية واحدة في المستويات الثلاثة. الذي يتغيّر هو ما يُقاس مقابل ما يُقدَّر، وهامش الخطأ الذي نعلنه مع الرقم.</p>
+      <div class="svc-levels">
+        <div class="svc-lv">
+          <b>المستوى الأول</b>
+          <h3>شبكة مفتوحة + تقديرات</h3>
+          <p>يصلح للفرز: أي ممر يستحق القياس أولًا؟ نتائجه اتجاهية، ولا تُقدَّم كرقم مطلق.</p>
+        </div>
+        <div class="svc-lv is-now">
+          <b>المستوى الثاني · المعروض هنا</b>
+          <h3>قياس ميداني على الممر</h3>
+          <p>مركبة مجهّزة بمسجّل بتردد هرتز واحد، ثم معايرة الشبكة على الزمن المقيس. دقة المطابقة تُنشر مع النتيجة.</p>
+        </div>
+        <div class="svc-lv">
+          <b>المستوى الثالث</b>
+          <h3>تغذية حيّة من مصادرك</h3>
+          <p>عدّادات دائمة أو واجهة أسطول أو بيانات إشارات: طلب ساعي مقيس، وتشغيل يومي، ومراقبة بعد التنفيذ.</p>
+        </div>
+      </div>
+      <p class="svc-note">
+        المستوى الثالث لا يُشترى منفصلًا عن مصدره: نربطه بمصادرك أو نضع خطة عدّ تناسب حجم القرار.
+        ما لا نملك بياناته لا ندّعي قياسه.
+      </p>
+
+      <h2 class="svc-h2">جرّب الواقعة بنفسك</h2>
+      <div class="svc-try">
+        <button data-goto="map"><b>الخريطة الحيّة</b><span>شاهد الجولة الميدانية تعمل على شبكة المحاكاة</span></button>
+        <button data-goto="solutions"><b>الحلول المُحاكاة</b><span>الإغلاق الكامل مقابل التحويلة مقابل المعالجة الموضعية</span></button>
+        <button data-goto="validation"><b>التحقق الميداني</b><span>مطابقة المحاكاة للقياس مقطعًا بمقطع</span></button>
+        <button data-goto="trip"><b>الجولات</b><span>الجلسة كاملة: المسار والسرعة والتوقيت</span></button>
+      </div>
+
+      <div class="svc-cta">
+        <div>
+          <h3>عندك ممر أو قرار إغلاق أو تطوير؟</h3>
+          <p>نبدأ بسؤال واحد: القرار الذي تريد إثباته قبل التنفيذ. نرد بتقييم مبدئي لنطاق العمل والبيانات المطلوبة.</p>
+        </div>
+        <div class="svc-acts">
+          <a class="btn primary" href="https://wa.me/966557748982?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%B1%D9%88%D8%B1%D9%8A%20%D9%84%D9%85%D9%85%D8%B1%20%D8%B9%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener">اطلب تقييمًا مبدئيًا</a>
+          <a class="btn ghost" href="https://infiradev.com/projects/insiyab/" target="_blank" rel="noopener">الخدمة كاملة</a>
+        </div>
+      </div>
+
+      <p class="svc-foot">انفراد الحلول والابتكار للاستشارات الهندسية · الرياض · محرك SUMO 1.27.0 · واجهة بلا خادم خلفي ولا اتصال خارجي</p>
+    </div>
+  </section>
+
   <!-- ═══ المحاكي الحي ═══ -->
-  <section class="view on" id="view-map">
+  <section class="view" id="view-map">
     <div class="stage">
       <canvas id="map"></canvas>
       <div class="veil"></div>
@@ -255,8 +368,8 @@
     <p class="lead" id="v-lead">…</p>
 
     <div class="twincall">
-      <b>لماذا هذه الصفحة هي أساس التوأم الرقمي</b>
-      <p>شبكة المحاكاة هنا هي شبكة المدينة نفسها، لا رسم توضيحي: أُسقِط عليها أثر ميداني حقيقي متكرر على الممر، وقُوِّم الاتفاق مقطعاً بمقطع خلال الوقت الفعلي للجلسة. اتفاق المحاكاة مع القياس هو ما يجعل التوسّع من ممر إلى مدينة مسألة توسيع وقياس، لا وعداً.</p>
+      <b>لماذا هذه الواقعة أساس الخدمة كلها</b>
+      <p>شبكة المحاكاة هنا هي شبكة المدينة نفسها، لا رسم توضيحي: أُسقِط عليها أثر ميداني حقيقي متكرر على الممر، وقُوِّم الاتفاق مقطعاً بمقطع خلال الوقت الفعلي للجلسة. اتفاق المحاكاة مع القياس هو ما يجعل الانتقال من ممر إلى شبكة أوسع مسألة توسيع وقياس، لا وعداً.</p>
     </div>
 
     <div class="cards metrics" id="v-kpis"></div>
@@ -290,7 +403,7 @@
     <div class="head">
       <div>
         <h1>المنهجية والحدود — بلا مبالغة</h1>
-        <p>ما يثبته هذا النموذج اليوم، وما لا يثبته بعد، وكيف يصبح ممرٌ مقيس مرحلة أولى لتوأم رقمي لمدينة كاملة.</p>
+        <p>ما يثبته هذا النموذج اليوم، وما لا يثبته بعد، وكيف يصبح ممرٌ مقيس نقطة بداية لخدمة تُقاس أوسع.</p>
       </div>
     </div>
     <div class="stack">
@@ -309,8 +422,8 @@
         </ul>
       </div>
       <div class="c">
-        <h3>من الممر إلى المدينة — مسار التوأم الرقمي</h3>
-        <p>هذا النموذج مرحلة أولى لا منتج نهائي. القصد أن يعكس التوأم الرقمي حركة الرياض كاملة وحيّة، لا أن تُعمَّم نتيجة ممر على مدينة كاملة.</p>
+        <h3>من الممر إلى الشبكة — مسار التوسّع</h3>
+        <p>هذا النموذج مرحلة أولى لا منتج نهائي. ما يُعاد استخدامه في التوسّع هو السلسلة نفسها: قياس، شبكة، معايرة، قرار. نتيجة ممر واحد لا تُعمَّم على مدينة كاملة.</p>
         <ol class="steps">
           <li><b>الممر — الآن:</b> قياس ميداني متكرر، وشبكة مستخرجة، ومعايرة، ثم واجهة تحكم. دقته مقيسة لا مُعلنة.</li>
           <li><b>الشبكة الفرعية:</b> تكرار السلسلة نفسها على ممرات مترابطة، مع مصادر عدّ مروري دائمة بدل جهاز قياس واحد.</li>
@@ -327,12 +440,13 @@
 
 <footer class="brandbar">
   <span class="bb-l"><b>نموذج أولي</b> لمشروع «انسياب» — شركة انفراد الهندسية</span>
-  <span class="bb-c">انفراد الحلول والابتكار للاستشارات الهندسية · سجل تجاري 7055458603 · الرياض، الملقا · infiradeng.com</span>
-  <span class="bb-r">التوأم الرقمي الحركي · المرحلة الأولى — ممر أنس بن مالك</span>
+  <span class="bb-c">انفراد الحلول والابتكار للاستشارات الهندسية · سجل تجاري 7055458603 · الرياض، الملقا · infiradev.com</span>
+  <span class="bb-r">ديمو خدمة انسياب · واقعة طريق أنس بن مالك — قياس 14/11/2026</span>
 </footer>
 
+<script src="assets/service.js?v=1" defer></script>
 <script src="assets/solutions.js?v=600e" defer></script>
 <script src="assets/validation.js?v=e3d7db" defer></script>
-<script src="assets/app2.js?v=600a" defer></script>
+<script src="assets/app2.js?v=600b" defer></script>
 </body>
 </html>
