@@ -405,7 +405,7 @@
       window.addEventListener('resize', resize);
       var box = $('#view-map'); if (box && window.ResizeObserver) new ResizeObserver(resize).observe(box);
       var mv = /[#&]v=(\w+)/.exec(location.hash);
-      goto(mv ? mv[1] : 'map');
+      goto(mv ? mv[1] : 'service');
       window.addEventListener('hashchange', function () {
         var h = /[#&]v=(\w+)/.exec(location.hash);
         if (h) goto(h[1]);

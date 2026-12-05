@@ -1,0 +1,126 @@
+/* انسياب — تبويب «الخدمة»: عرض ما يُطلب من النموذج وما يُستلم منه.
+   يعتمد متغيّرات ui.css وحدها (لوحة داكنة، RTL)، ولا يضيف مصدرًا خارجيًّا. */
+
+.app2 #view-service{display:none}
+.app2 #view-service.on{
+  display:block; overflow-y:auto; overflow-x:hidden;
+  padding:30px 26px 40px;
+  scrollbar-width:thin;
+}
+
+.svc-wrap{max-width:1180px; margin:0 auto}
+
+/* ── صدر الصفحة ── */
+.svc-kick{
+  display:inline-block; margin:0 0 12px; padding:4px 11px;
+  border:1px solid rgba(58,133,184,.42); border-radius:999px;
+  color:var(--mint2); font-size:11.5px; letter-spacing:.4px;
+  background:rgba(58,133,184,.08);
+}
+.svc-hero h1{
+  margin:0 0 14px; font-size:33px; line-height:1.3; letter-spacing:-.2px;
+  font-weight:700; max-width:26ch;
+}
+.svc-lead{
+  margin:0 0 10px; font-size:15.5px; line-height:1.9;
+  color:rgba(232,238,245,.82); max-width:88ch;
+}
+.svc-lead b{color:var(--ink); font-weight:600}
+.svc-acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.svc-acts .btn{flex:0 0 auto; padding:11px 17px; text-decoration:none; display:inline-block}
+.svc-acts .btn.primary{
+  background:linear-gradient(160deg,rgba(58,133,184,.95),rgba(26,74,138,.95));
+  border-color:rgba(125,182,220,.55); color:#f2f8ff;
+}
+.svc-acts .btn.primary:hover{filter:brightness(1.08)}
+.svc-acts .btn:hover{border-color:rgba(125,182,220,.5)}
+
+/* ── العناوين الفرعية ── */
+.svc-h2{
+  margin:38px 0 6px; font-size:21px; font-weight:650; letter-spacing:-.1px;
+  display:flex; align-items:center; gap:10px;
+}
+.svc-h2::before{
+  content:""; width:3px; height:19px; border-radius:2px; flex:0 0 auto;
+  background:linear-gradient(180deg,var(--mint2),rgba(58,133,184,.2));
+}
+.svc-sub{margin:0 0 16px; color:var(--muted); font-size:13.5px; line-height:1.8; max-width:92ch}
+
+/* ── بطاقات الأسئلة الأربعة ── */
+.svc-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:12px}
+.svc-card{
+  position:relative; padding:17px 18px 15px; border:1px solid var(--line);
+  border-radius:var(--r); background:rgba(255,255,255,.018);
+  display:flex; flex-direction:column; gap:8px;
+}
+.svc-card .svc-n{
+  font-size:10.5px; letter-spacing:.5px; color:var(--mint2);
+  font-variant-numeric:tabular-nums;
+}
+.svc-card h3{margin:0; font-size:15.5px; font-weight:650; line-height:1.55}
+.svc-card p{margin:0; color:var(--muted); font-size:13px; line-height:1.8}
+.svc-card dl{
+  margin:auto 0 0; padding-top:11px; border-top:1px solid var(--line);
+  display:grid; grid-template-columns:max-content minmax(0,1fr); gap:5px 10px;
+  font-size:12px;
+}
+.svc-card dt{color:var(--dim)}
+.svc-card dd{margin:0; color:rgba(232,238,245,.9)}
+.svc-card.is-now{
+  border-color:rgba(58,133,184,.55);
+  background:linear-gradient(165deg,rgba(58,133,184,.13),rgba(13,18,24,.9) 62%);
+  box-shadow:0 18px 46px -32px rgba(58,133,184,.9);
+}
+.svc-card.is-now .svc-n{color:#a9d3ee}
+
+/* ── مستويات البيانات ── */
+.svc-levels{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px}
+.svc-lv{
+  padding:16px 18px; border:1px solid var(--line); border-radius:var(--r);
+  background:rgba(255,255,255,.014);
+}
+.svc-lv b{
+  display:block; font-size:10.5px; letter-spacing:.5px; font-weight:600;
+  color:var(--dim); margin-bottom:6px;
+}
+.svc-lv h3{margin:0 0 7px; font-size:14.5px; font-weight:650}
+.svc-lv p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.8}
+.svc-lv.is-now{border-color:rgba(58,133,184,.5); background:rgba(58,133,184,.07)}
+.svc-lv.is-now b{color:var(--mint2)}
+.svc-note{
+  margin:14px 0 0; padding:10px 0 10px 14px; padding-inline-start:14px;
+  border-inline-start:2px solid rgba(58,133,184,.45);
+  color:var(--dim); font-size:12.5px; line-height:1.8; max-width:92ch;
+}
+
+/* ── جرّب بنفسك ── */
+.svc-try{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.svc-try button{
+  text-align:start; padding:14px 16px; border:1px solid var(--line); border-radius:12px;
+  background:rgba(255,255,255,.015); display:block; transition:.15s;
+}
+.svc-try button:hover{border-color:rgba(125,182,220,.5); background:rgba(58,133,184,.09); transform:translateY(-1px)}
+.svc-try button b{display:block; font-size:14px; font-weight:650; margin-bottom:3px}
+.svc-try button span{display:block; color:var(--muted); font-size:12.5px; line-height:1.7}
+
+/* ── دعوة الإجراء ── */
+.svc-cta{
+  margin-top:34px; padding:20px 22px; border:1px solid rgba(58,133,184,.4);
+  border-radius:var(--r); background:linear-gradient(150deg,rgba(58,133,184,.16),rgba(10,36,99,.22));
+  display:flex; flex-wrap:wrap; align-items:center; gap:18px; justify-content:space-between;
+}
+.svc-cta h3{margin:0 0 5px; font-size:17px; font-weight:650}
+.svc-cta p{margin:0; color:rgba(232,238,245,.78); font-size:13px; line-height:1.8; max-width:62ch}
+.svc-cta .svc-acts{margin-top:0}
+.svc-foot{
+  margin:20px 0 0; color:var(--dim); font-size:11.5px; line-height:1.7;
+  border-top:1px solid var(--line); padding-top:14px;
+}
+
+@media (max-width:900px){
+  .app2 #view-service.on{padding:22px 16px 34px}
+  .svc-hero h1{font-size:26px; max-width:none}
+  .svc-lead{font-size:14.5px; line-height:1.85}
+  .svc-cta{flex-direction:column; align-items:stretch}
+  .svc-cta .svc-acts .btn{flex:1 1 auto; text-align:center}
+}
