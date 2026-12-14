@@ -51,12 +51,14 @@
   /* ── الشبكة: خلفية مجهّزة مرة واحدة ── */
   function makeCanvas() {
     var c = document.createElement('canvas');
-    c.width = Math.round(S.W * S.dpr); c.height = Math.round(S.H * S.dpr);
+    c.width = Math.max(1, Math.round((S.W || 1) * S.dpr) || 1);
+    c.height = Math.max(1, Math.round((S.H || 1) * S.dpr) || 1);
     var x = c.getContext('2d'); x.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     return [c, x];
   }
 
   function drawBase() {
+    if (!S.W || !S.H || !S.data) return;
     var t = makeCanvas(); S.base = t[0]; S.bctx = t[1];
     var g = S.bctx, d = S.data, net = $('#ly-net').checked, corr = $('#ly-corr').checked;
     g.clearRect(0, 0, S.W, S.H);
@@ -122,6 +124,7 @@
 
   function extendPath(to) {
     var g = S.pctx, p = S.data.trace.p, seg = S.segBox;
+    if (!g || !S.W || !S.H) return;
     g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 3.1;
     for (var i = S.drawn; i < to; i++) {
       var a = p[i], b = p[i + 1]; if (!b) break;
@@ -137,12 +140,14 @@
     var cv = $('#map'), ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
-    if (S.base) ctx.drawImage(S.base, 0, 0);
-    if ($('#ly-path').checked && S.path) ctx.drawImage(S.path, 0, 0);
+    if (!S.W || !S.H || !S.data) { requestAnimationFrame(frame); return; }
+    if (S.base && S.base.width > 0) ctx.drawImage(S.base, 0, 0);
+    if ($('#ly-path').checked && S.path && S.path.width > 0) ctx.drawImage(S.path, 0, 0);
 
     var p = S.data.trace.p, i = Math.min(S.idx, p.length - 1), q = p[i];
     if ($('#ly-path').checked) {
       var x = px(q[1]), y = py(q[2]);
+      if (isFinite(x) && isFinite(y)) {
       // هالة
       var rg = ctx.createRadialGradient(x, y, 0, x, y, 26);
       rg.addColorStop(0, 'rgba(55,224,164,.45)'); rg.addColorStop(1, 'rgba(55,224,164,0)');
@@ -155,6 +160,7 @@
       ctx.beginPath(); ctx.moveTo(0, -8.5); ctx.lineTo(5.4, 6.5); ctx.lineTo(0, 3.4); ctx.lineTo(-5.4, 6.5);
       ctx.closePath(); ctx.fill();
       ctx.restore();
+      }
     }
     updateHud(i);
     requestAnimationFrame(frame);
@@ -258,6 +264,7 @@
     fit(S.segBox);
     drawBase();
     extendPath(S.idx);
+    if (S.W && S.H) paintNow();
     var L = { all: 'الممر كامل', east: 'الثلث الشرقي', mid: 'الثلث الأوسط', west: 'الثلث الغربي' }[seg];
     var p = S.data.trace.p, i0 = 0, i1 = p.length - 1;
     if (seg !== 'all') {
@@ -334,10 +341,24 @@
   function resize() {
     var cv = $('#map');
     var rect = cv.getBoundingClientRect();
-    if (!rect.width) return;
+    if (!rect.width || !rect.height) {
+      if (!S._rt) { S._rt = setTimeout(function () { S._rt = 0; resize(); }, 150); }
+      return;
+    }
     S.W = rect.width; S.H = rect.height;
     cv.width = Math.round(S.W * S.dpr); cv.height = Math.round(S.H * S.dpr);
-    if (S.data) { fit(S.segBox || S.data.bbox); drawBase(); extendPath(S.idx); }
+    if (S.data) { fit(S.segBox || S.data.bbox); drawBase(); extendPath(S.idx); paintNow(); }
+  }
+
+  /* رسم فوري للطبقات الثابتة (لا ينتظر إطار الحركة؛ يضمن ظهور الخريطة في التبويب المخفي ولقطة العرض) */
+  function paintNow() {
+    var cv = $('#map');
+    if (!cv || !S.W || !S.H || !S.base) return;
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(S.base, 0, 0);
+    if ($('#ly-path').checked && S.path && S.path.width > 0) ctx.drawImage(S.path, 0, 0);
   }
 
   /* ── الإقلاع ── */
@@ -355,7 +376,9 @@
         for (var z = 0; z < tr0.length; z++) { if (tr0[z][0] >= want) { S.idx = z; break; } }
         S.vt = tr0[S.idx][0];
       }
-      resize(); setSeg('all'); extendPath(S.idx); updateHud(S.idx);
+      var sv0 = /[#&]v=(\w+)/.exec(location.hash);
+      goto(sv0 ? sv0[1] : 'service');
+      setSeg('all'); extendPath(S.idx); updateHud(S.idx);
       requestAnimationFrame(frame); requestAnimationFrame(tick);
 
       $('#play').onclick = function () {
