@@ -1,0 +1,3075 @@
+{
+ "kind": "board_anas_corridor_scan",
+ "generated_utc": "2026-12-14T11:40:18Z",
+ "project": "insiyab",
+ "rule": "snap<=30m to nearest drivable OSM way; keep way name in {شارع أنس بن مالك, أنس بن مالك}; visit = contiguous on-road run with gap<=3s, >=5 fixes; km = haversine steps with v<=60 m/s; dir from net longitude change (E: lon increases)",
+ "source": {
+  "sources": [
+   "D:\\INFIRAD\\projects\\insiyab\\data\\cx5_trips\\raw",
+   "D:/مازدا/نتائج/متصل",
+   "D:/مازدا/نتائج/كارت"
+  ],
+  "osm": "D:/مازدا/نتائج/_osm/riyadh_full.osm",
+  "files": 198,
+  "file_list": [
+   "CX5_0000.csv",
+   "CX5_0001.CSV",
+   "CX5_0002.CSV",
+   "CX5_0003.CSV",
+   "CX5_0004.CSV",
+   "CX5_0005.CSV",
+   "CX5_0006.CSV",
+   "CX5_0007.CSV",
+   "CX5_0008.CSV",
+   "CX5_0009.CSV",
+   "CX5_0010.CSV",
+   "CX5_0011.CSV",
+   "CX5_0012.CSV",
+   "CX5_0013.CSV",
+   "CX5_0014.CSV",
+   "CX5_0015.CSV",
+   "CX5_0016.CSV",
+   "CX5_0017.CSV",
+   "CX5_0018.CSV",
+   "CX5_0019.CSV",
+   "CX5_0020.CSV",
+   "CX5_0021.CSV",
+   "CX5_0021.CSV.csv",
+   "CX5_0022.CSV",
+   "CX5_0023.CSV",
+   "CX5_0024.CSV",
+   "CX5_0025.CSV",
+   "CX5_0026.CSV",
+   "CX5_0027.CSV",
+   "CX5_0028.CSV",
+   "CX5_0029.CSV",
+   "CX5_0030.CSV",
+   "CX5_0031.CSV",
+   "CX5_0032.CSV",
+   "CX5_0033.CSV",
+   "CX5_0034.CSV",
+   "CX5_0035.CSV",
+   "CX5_0036.CSV",
+   "CX5_0037.CSV",
+   "CX5_0038.CSV",
+   "CX5_0039.CSV",
+   "CX5_0040.CSV",
+   "CX5_0041.CSV",
+   "CX5_0042.CSV",
+   "CX5_0043.CSV",
+   "CX5_0044.CSV",
+   "CX5_0045.CSV",
+   "CX5_0046.CSV",
+   "CX5_0047.CSV",
+   "CX5_0048.CSV",
+   "CX5_0049.CSV",
+   "CX5_0050.CSV",
+   "CX5_0051.CSV",
+   "CX5_0052.CSV",
+   "CX5_0053.CSV",
+   "CX5_0054.CSV",
+   "CX5_0055.CSV",
+   "CX5_0056.CSV",
+   "CX5_0057.CSV",
+   "CX5_0058.CSV",
+   "CX5_0059.csv",
+   "CX5_0060.CSV",
+   "CX5_0061.CSV",
+   "CX5_0062.CSV",
+   "CX5_0063.CSV",
+   "CX5_0064.CSV",
+   "CX5_0065.CSV",
+   "CX5_0066.CSV",
+   "CX5_0067.CSV",
+   "CX5_0068.CSV",
+   "CX5_0069.CSV",
+   "CX5_0070.CSV",
+   "CX5_0071.CSV",
+   "CX5_0072.CSV",
+   "CX5_0073.CSV",
+   "CX5_0074.CSV",
+   "CX5_0075.CSV",
+   "CX5_0076.CSV",
+   "CX5_0077.CSV",
+   "CX5_0078.CSV",
+   "CX5_0079.CSV",
+   "CX5_0080.CSV",
+   "CX5_0081.CSV",
+   "CX5_0082.CSV",
+   "CX5_0083.CSV",
+   "CX5_0084.CSV",
+   "CX5_0085.CSV",
+   "CX5_0086.CSV",
+   "CX5_0087.CSV",
+   "CX5_0088.CSV",
+   "CX5_0089.CSV",
+   "CX5_0090.CSV",
+   "CX5_0091.CSV",
+   "CX5_0092.CSV",
+   "CX5_0093.CSV",
+   "CX5_0094.CSV",
+   "CX5_0095.CSV",
+   "CX5_0096.CSV",
+   "CX5_0097.CSV",
+   "CX5_0098.CSV",
+   "CX5_0099.CSV",
+   "CX5_0100.CSV",
+   "CX5_0101.CSV",
+   "CX5_0102.CSV",
+   "CX5_0103.CSV",
+   "CX5_0104.CSV",
+   "CX5_0105.CSV",
+   "CX5_0106.CSV",
+   "CX5_0107.CSV",
+   "CX5_0108.CSV",
+   "CX5_0109.CSV",
+   "CX5_0110.CSV",
+   "CX5_0111.CSV",
+   "CX5_0112.CSV",
+   "CX5_0113.CSV",
+   "CX5_0114.CSV",
+   "CX5_0115.CSV",
+   "CX5_0116.CSV",
+   "CX5_0117.CSV",
+   "CX5_0118.CSV",
+   "CX5_0119.CSV",
+   "CX5_0120.CSV",
+   "CX5_0121.CSV",
+   "CX5_0122.CSV",
+   "CX5_0123.CSV",
+   "CX5_0124.CSV",
+   "CX5_0125.CSV",
+   "CX5_0126.CSV",
+   "CX5_0127.CSV",
+   "CX5_0128.CSV",
+   "CX5_0129.CSV",
+   "CX5_0130.CSV",
+   "CX5_0131.CSV",
+   "CX5_0132.CSV",
+   "CX5_0133.CSV",
+   "CX5_0134.CSV",
+   "CX5_0135.CSV",
+   "CX5_0136.CSV",
+   "CX5_0137.CSV",
+   "CX5_0138.CSV",
+   "CX5_0139.CSV",
+   "CX5_0140.CSV",
+   "CX5_0141.CSV",
+   "CX5_0142.CSV",
+   "CX5_0143.CSV",
+   "CX5_0144.CSV",
+   "CX5_0145.CSV",
+   "CX5_0146.CSV",
+   "CX5_0147.CSV",
+   "CX5_0148.CSV",
+   "CX5_0149.CSV",
+   "CX5_0150.CSV",
+   "CX5_0151.CSV",
+   "CX5_0152.CSV",
+   "CX5_0153.CSV",
+   "CX5_0154.CSV",
+   "CX5_0155.CSV",
+   "CX5_0156.CSV",
+   "CX5_0157.CSV",
+   "CX5_0158.CSV",
+   "CX5_0159.CSV",
+   "CX5_0160.CSV",
+   "CX5_0161.CSV",
+   "CX5_0162.CSV",
+   "CX5_0163.CSV",
+   "CX5_0164.CSV",
+   "CX5_0165.CSV",
+   "CX5_0166.CSV",
+   "CX5_0167.CSV",
+   "CX5_0168.CSV",
+   "CX5_0169.CSV",
+   "CX5_0170.CSV",
+   "CX5_0171.CSV",
+   "CX5_0172.CSV",
+   "CX5_0173.CSV",
+   "CX5_0174.CSV",
+   "CX5_0175.CSV",
+   "CX5_0176.CSV",
+   "CX5_0177.CSV",
+   "CX5_0178.CSV",
+   "CX5_0179.CSV",
+   "CX5_0180.CSV",
+   "CX5_0181.CSV",
+   "CX5_0182.CSV",
+   "CX5_0183.CSV",
+   "CX5_0184.CSV",
+   "CX5_0185.CSV",
+   "CX5_0186.CSV",
+   "CX5_0187.CSV",
+   "CX5_0188.CSV",
+   "CX5_0189.CSV",
+   "CX5_0190.CSV",
+   "CX5_0191.CSV",
+   "CX5_0192.CSV",
+   "CX5_0222.CSV",
+   "CX5_0223.CSV",
+   "CX5_0224.CSV",
+   "CX5_CELL.csv"
+  ]
+ },
+ "totals": {
+  "files": 198,
+  "gnss_fix_rows": 441889,
+  "on_anas_fixes": 2823,
+  "on_anas_km": 41.907,
+  "snap_miss": 0,
+  "visits": 113
+ },
+ "days": [
+  {
+   "date_local": "2026-11-13",
+   "visits": 6,
+   "km": 5.158,
+   "fixes": 288,
+   "east": 3,
+   "west": 3,
+   "kmh_mean_of_visits": 41.4
+  },
+  {
+   "date_local": "2026-11-14",
+   "visits": 36,
+   "km": 16.821,
+   "fixes": 1254,
+   "east": 13,
+   "west": 23,
+   "kmh_mean_of_visits": 41.6
+  },
+  {
+   "date_local": "2026-11-15",
+   "visits": 10,
+   "km": 4.28,
+   "fixes": 201,
+   "east": 5,
+   "west": 5,
+   "kmh_mean_of_visits": 58.6
+  },
+  {
+   "date_local": "2026-11-16",
+   "visits": 13,
+   "km": 4.537,
+   "fixes": 276,
+   "east": 2,
+   "west": 11,
+   "kmh_mean_of_visits": 51.1
+  },
+  {
+   "date_local": "2026-11-17",
+   "visits": 4,
+   "km": 1.832,
+   "fixes": 81,
+   "east": 0,
+   "west": 4,
+   "kmh_mean_of_visits": 70.7
+  },
+  {
+   "date_local": "2026-11-18",
+   "visits": 15,
+   "km": 3.322,
+   "fixes": 271,
+   "east": 0,
+   "west": 15,
+   "kmh_mean_of_visits": 37.2
+  },
+  {
+   "date_local": "2026-11-19",
+   "visits": 2,
+   "km": 0.672,
+   "fixes": 27,
+   "east": 0,
+   "west": 2,
+   "kmh_mean_of_visits": 72.1
+  },
+  {
+   "date_local": "2026-11-20",
+   "visits": 6,
+   "km": 1.063,
+   "fixes": 66,
+   "east": 0,
+   "west": 6,
+   "kmh_mean_of_visits": 42.8
+  },
+  {
+   "date_local": "2026-11-22",
+   "visits": 1,
+   "km": 0.236,
+   "fixes": 12,
+   "east": 1,
+   "west": 0,
+   "kmh_mean_of_visits": 65.3
+  },
+  {
+   "date_local": "2026-11-23",
+   "visits": 2,
+   "km": 0.328,
+   "fixes": 17,
+   "east": 1,
+   "west": 1,
+   "kmh_mean_of_visits": 55.7
+  },
+  {
+   "date_local": "2026-11-25",
+   "visits": 2,
+   "km": 0.347,
+   "fixes": 19,
+   "east": 0,
+   "west": 2,
+   "kmh_mean_of_visits": 55.2
+  },
+  {
+   "date_local": "2026-11-26",
+   "visits": 3,
+   "km": 0.502,
+   "fixes": 29,
+   "east": 0,
+   "west": 3,
+   "kmh_mean_of_visits": 52.4
+  },
+  {
+   "date_local": "2026-11-28",
+   "visits": 3,
+   "km": 0.67,
+   "fixes": 33,
+   "east": 1,
+   "west": 2,
+   "kmh_mean_of_visits": 63.2
+  },
+  {
+   "date_local": "2026-11-29",
+   "visits": 1,
+   "km": 0.269,
+   "fixes": 12,
+   "east": 0,
+   "west": 1,
+   "kmh_mean_of_visits": 74.6
+  },
+  {
+   "date_local": "2026-11-30",
+   "visits": 1,
+   "km": 0.251,
+   "fixes": 12,
+   "east": 0,
+   "west": 1,
+   "kmh_mean_of_visits": 69.5
+  },
+  {
+   "date_local": "2026-12-01",
+   "visits": 1,
+   "km": 0.124,
+   "fixes": 10,
+   "east": 0,
+   "west": 1,
+   "kmh_mean_of_visits": 35.0
+  },
+  {
+   "date_local": "2026-12-03",
+   "visits": 2,
+   "km": 0.232,
+   "fixes": 21,
+   "east": 0,
+   "west": 2,
+   "kmh_mean_of_visits": 42.2
+  },
+  {
+   "date_local": "2026-12-04",
+   "visits": 1,
+   "km": 0.281,
+   "fixes": 12,
+   "east": 0,
+   "west": 1,
+   "kmh_mean_of_visits": 77.9
+  },
+  {
+   "date_local": "2026-12-05",
+   "visits": 1,
+   "km": 0.296,
+   "fixes": 12,
+   "east": 1,
+   "west": 0,
+   "kmh_mean_of_visits": 81.9
+  },
+  {
+   "date_local": "2026-12-06",
+   "visits": 2,
+   "km": 0.349,
+   "fixes": 24,
+   "east": 0,
+   "west": 2,
+   "kmh_mean_of_visits": 46.8
+  },
+  {
+   "date_local": "2026-12-07",
+   "visits": 1,
+   "km": 0.336,
+   "fixes": 12,
+   "east": 1,
+   "west": 0,
+   "kmh_mean_of_visits": 86.4
+  }
+ ],
+ "visits": [
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T12:31:51Z",
+   "end_utc": "2026-11-13T12:32:06Z",
+   "date_local": "2026-11-13",
+   "fixes": 13,
+   "km": 0.091,
+   "min": 0.25,
+   "dir": "W",
+   "kmh_mean": 20.7,
+   "kmh_p50": 24.9,
+   "kmh_p85": 28.0
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T12:32:08Z",
+   "end_utc": "2026-11-13T12:32:22Z",
+   "date_local": "2026-11-13",
+   "fixes": 12,
+   "km": 0.146,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 34.8,
+   "kmh_p50": 34.2,
+   "kmh_p85": 42.7
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T12:32:24Z",
+   "end_utc": "2026-11-13T12:35:11Z",
+   "date_local": "2026-11-13",
+   "fixes": 138,
+   "km": 2.62,
+   "min": 2.78,
+   "dir": "E",
+   "kmh_mean": 56.2,
+   "kmh_p50": 56.6,
+   "kmh_p85": 77.8
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T12:35:13Z",
+   "end_utc": "2026-11-13T12:35:32Z",
+   "date_local": "2026-11-13",
+   "fixes": 17,
+   "km": 0.282,
+   "min": 0.32,
+   "dir": "E",
+   "kmh_mean": 50.7,
+   "kmh_p50": 46.8,
+   "kmh_p85": 61.4
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T13:05:44Z",
+   "end_utc": "2026-11-13T13:07:46Z",
+   "date_local": "2026-11-13",
+   "fixes": 101,
+   "km": 1.954,
+   "min": 2.03,
+   "dir": "E",
+   "kmh_mean": 57.2,
+   "kmh_p50": 64.7,
+   "kmh_p85": 80.6
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "start_utc": "2026-11-13T13:07:48Z",
+   "end_utc": "2026-11-13T13:07:55Z",
+   "date_local": "2026-11-13",
+   "fixes": 7,
+   "km": 0.065,
+   "min": 0.12,
+   "dir": "W",
+   "kmh_mean": 28.8,
+   "kmh_p50": 33.3,
+   "kmh_p85": 35.7
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T11:49:12Z",
+   "end_utc": "2026-11-14T11:49:24Z",
+   "date_local": "2026-11-14",
+   "fixes": 11,
+   "km": 0.101,
+   "min": 0.2,
+   "dir": "W",
+   "kmh_mean": 26.0,
+   "kmh_p50": 27.1,
+   "kmh_p85": 37.9
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T11:49:26Z",
+   "end_utc": "2026-11-14T11:49:38Z",
+   "date_local": "2026-11-14",
+   "fixes": 11,
+   "km": 0.14,
+   "min": 0.2,
+   "dir": "W",
+   "kmh_mean": 38.8,
+   "kmh_p50": 37.9,
+   "kmh_p85": 44.8
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T11:49:41Z",
+   "end_utc": "2026-11-14T11:50:54Z",
+   "date_local": "2026-11-14",
+   "fixes": 61,
+   "km": 0.625,
+   "min": 1.22,
+   "dir": "E",
+   "kmh_mean": 30.3,
+   "kmh_p50": 26.5,
+   "kmh_p85": 59.1
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T11:58:34Z",
+   "end_utc": "2026-11-14T12:00:04Z",
+   "date_local": "2026-11-14",
+   "fixes": 75,
+   "km": 1.487,
+   "min": 1.5,
+   "dir": "E",
+   "kmh_mean": 58.9,
+   "kmh_p50": 60.1,
+   "kmh_p85": 79.1
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T12:00:13Z",
+   "end_utc": "2026-11-14T12:00:37Z",
+   "date_local": "2026-11-14",
+   "fixes": 21,
+   "km": 0.422,
+   "min": 0.4,
+   "dir": "E",
+   "kmh_mean": 60.5,
+   "kmh_p50": 60.7,
+   "kmh_p85": 64.2
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "start_utc": "2026-11-14T12:00:40Z",
+   "end_utc": "2026-11-14T12:02:23Z",
+   "date_local": "2026-11-14",
+   "fixes": 86,
+   "km": 1.278,
+   "min": 1.72,
+   "dir": "E",
+   "kmh_mean": 43.7,
+   "kmh_p50": 39.7,
+   "kmh_p85": 68.6
+  },
+  {
+   "file": "CX5_0065.CSV",
+   "start_utc": "2026-11-14T12:49:09Z",
+   "end_utc": "2026-11-14T12:49:15Z",
+   "date_local": "2026-11-14",
+   "fixes": 6,
+   "km": 0.062,
+   "min": 0.1,
+   "dir": "E",
+   "kmh_mean": 31.5,
+   "kmh_p50": 28.8,
+   "kmh_p85": 42.4
+  },
+  {
+   "file": "CX5_0065.CSV",
+   "start_utc": "2026-11-14T12:50:38Z",
+   "end_utc": "2026-11-14T12:50:47Z",
+   "date_local": "2026-11-14",
+   "fixes": 9,
+   "km": 0.045,
+   "min": 0.15,
+   "dir": "W",
+   "kmh_mean": 14.9,
+   "kmh_p50": 14.1,
+   "kmh_p85": 19.0
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:53:17Z",
+   "end_utc": "2026-11-14T12:53:25Z",
+   "date_local": "2026-11-14",
+   "fixes": 8,
+   "km": 0.038,
+   "min": 0.13,
+   "dir": "W",
+   "kmh_mean": 15.0,
+   "kmh_p50": 15.7,
+   "kmh_p85": 17.3
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:53:31Z",
+   "end_utc": "2026-11-14T12:54:16Z",
+   "date_local": "2026-11-14",
+   "fixes": 38,
+   "km": 0.325,
+   "min": 0.75,
+   "dir": "W",
+   "kmh_mean": 25.4,
+   "kmh_p50": 25.1,
+   "kmh_p85": 30.3
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:54:19Z",
+   "end_utc": "2026-11-14T12:56:57Z",
+   "date_local": "2026-11-14",
+   "fixes": 131,
+   "km": 0.351,
+   "min": 2.63,
+   "dir": "W",
+   "kmh_mean": 8.1,
+   "kmh_p50": 5.6,
+   "kmh_p85": 15.3
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:56:59Z",
+   "end_utc": "2026-11-14T12:57:10Z",
+   "date_local": "2026-11-14",
+   "fixes": 10,
+   "km": 0.03,
+   "min": 0.18,
+   "dir": "W",
+   "kmh_mean": 9.0,
+   "kmh_p50": 9.1,
+   "kmh_p85": 11.3
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:57:16Z",
+   "end_utc": "2026-11-14T12:58:22Z",
+   "date_local": "2026-11-14",
+   "fixes": 55,
+   "km": 0.391,
+   "min": 1.1,
+   "dir": "W",
+   "kmh_mean": 21.1,
+   "kmh_p50": 21.1,
+   "kmh_p85": 34.4
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:58:24Z",
+   "end_utc": "2026-11-14T12:59:35Z",
+   "date_local": "2026-11-14",
+   "fixes": 59,
+   "km": 0.507,
+   "min": 1.18,
+   "dir": "W",
+   "kmh_mean": 25.3,
+   "kmh_p50": 25.2,
+   "kmh_p85": 30.1
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T12:59:42Z",
+   "end_utc": "2026-11-14T13:02:05Z",
+   "date_local": "2026-11-14",
+   "fixes": 119,
+   "km": 1.718,
+   "min": 2.38,
+   "dir": "W",
+   "kmh_mean": 42.9,
+   "kmh_p50": 41.8,
+   "kmh_p85": 68.3
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:02:08Z",
+   "end_utc": "2026-11-14T13:02:19Z",
+   "date_local": "2026-11-14",
+   "fixes": 10,
+   "km": 0.171,
+   "min": 0.18,
+   "dir": "W",
+   "kmh_mean": 50.7,
+   "kmh_p50": 51.3,
+   "kmh_p85": 59.6
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:02:21Z",
+   "end_utc": "2026-11-14T13:03:24Z",
+   "date_local": "2026-11-14",
+   "fixes": 53,
+   "km": 1.122,
+   "min": 1.05,
+   "dir": "W",
+   "kmh_mean": 63.1,
+   "kmh_p50": 61.1,
+   "kmh_p85": 77.6
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:03:27Z",
+   "end_utc": "2026-11-14T13:03:41Z",
+   "date_local": "2026-11-14",
+   "fixes": 13,
+   "km": 0.214,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 51.2,
+   "kmh_p50": 53.4,
+   "kmh_p85": 56.7
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:03:51Z",
+   "end_utc": "2026-11-14T13:04:32Z",
+   "date_local": "2026-11-14",
+   "fixes": 35,
+   "km": 0.581,
+   "min": 0.68,
+   "dir": "W",
+   "kmh_mean": 50.1,
+   "kmh_p50": 39.9,
+   "kmh_p85": 74.5
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:04:36Z",
+   "end_utc": "2026-11-14T13:05:44Z",
+   "date_local": "2026-11-14",
+   "fixes": 57,
+   "km": 1.532,
+   "min": 1.13,
+   "dir": "W",
+   "kmh_mean": 79.9,
+   "kmh_p50": 83.1,
+   "kmh_p85": 86.9
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "start_utc": "2026-11-14T13:05:46Z",
+   "end_utc": "2026-11-14T13:05:56Z",
+   "date_local": "2026-11-14",
+   "fixes": 9,
+   "km": 0.124,
+   "min": 0.17,
+   "dir": "W",
+   "kmh_mean": 39.6,
+   "kmh_p50": 35.5,
+   "kmh_p85": 58.3
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:14:24Z",
+   "end_utc": "2026-11-14T14:14:46Z",
+   "date_local": "2026-11-14",
+   "fixes": 19,
+   "km": 0.09,
+   "min": 0.37,
+   "dir": "W",
+   "kmh_mean": 14.4,
+   "kmh_p50": 16.0,
+   "kmh_p85": 18.9
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:14:50Z",
+   "end_utc": "2026-11-14T14:15:15Z",
+   "date_local": "2026-11-14",
+   "fixes": 22,
+   "km": 0.142,
+   "min": 0.42,
+   "dir": "W",
+   "kmh_mean": 19.7,
+   "kmh_p50": 17.6,
+   "kmh_p85": 28.1
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:15:18Z",
+   "end_utc": "2026-11-14T14:16:23Z",
+   "date_local": "2026-11-14",
+   "fixes": 55,
+   "km": 0.616,
+   "min": 1.08,
+   "dir": "E",
+   "kmh_mean": 33.5,
+   "kmh_p50": 29.9,
+   "kmh_p85": 61.3
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:22:32Z",
+   "end_utc": "2026-11-14T14:23:37Z",
+   "date_local": "2026-11-14",
+   "fixes": 55,
+   "km": 0.767,
+   "min": 1.08,
+   "dir": "E",
+   "kmh_mean": 41.3,
+   "kmh_p50": 40.3,
+   "kmh_p85": 74.4
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:23:52Z",
+   "end_utc": "2026-11-14T14:24:01Z",
+   "date_local": "2026-11-14",
+   "fixes": 9,
+   "km": 0.153,
+   "min": 0.15,
+   "dir": "W",
+   "kmh_mean": 61.5,
+   "kmh_p50": 61.0,
+   "kmh_p85": 63.9
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "start_utc": "2026-11-14T14:24:06Z",
+   "end_utc": "2026-11-14T14:24:32Z",
+   "date_local": "2026-11-14",
+   "fixes": 22,
+   "km": 0.215,
+   "min": 0.43,
+   "dir": "W",
+   "kmh_mean": 29.5,
+   "kmh_p50": 31.0,
+   "kmh_p85": 46.7
+  },
+  {
+   "file": "CX5_0101.CSV",
+   "start_utc": "2026-11-14T18:29:50Z",
+   "end_utc": "2026-11-14T18:30:22Z",
+   "date_local": "2026-11-14",
+   "fixes": 27,
+   "km": 0.536,
+   "min": 0.53,
+   "dir": "E",
+   "kmh_mean": 58.6,
+   "kmh_p50": 62.0,
+   "kmh_p85": 68.0
+  },
+  {
+   "file": "CX5_0101.CSV",
+   "start_utc": "2026-11-14T18:30:52Z",
+   "end_utc": "2026-11-14T18:31:26Z",
+   "date_local": "2026-11-14",
+   "fixes": 29,
+   "km": 0.564,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 59.8,
+   "kmh_p50": 60.5,
+   "kmh_p85": 62.4
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T19:55:34Z",
+   "end_utc": "2026-11-14T19:55:51Z",
+   "date_local": "2026-11-14",
+   "fixes": 15,
+   "km": 0.324,
+   "min": 0.28,
+   "dir": "W",
+   "kmh_mean": 68.6,
+   "kmh_p50": 67.5,
+   "kmh_p85": 77.4
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T19:55:54Z",
+   "end_utc": "2026-11-14T19:56:07Z",
+   "date_local": "2026-11-14",
+   "fixes": 12,
+   "km": 0.204,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 52.6,
+   "kmh_p50": 50.8,
+   "kmh_p85": 56.7
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T19:56:38Z",
+   "end_utc": "2026-11-14T19:56:58Z",
+   "date_local": "2026-11-14",
+   "fixes": 17,
+   "km": 0.251,
+   "min": 0.33,
+   "dir": "E",
+   "kmh_mean": 45.4,
+   "kmh_p50": 46.5,
+   "kmh_p85": 73.5
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T19:57:00Z",
+   "end_utc": "2026-11-14T19:57:12Z",
+   "date_local": "2026-11-14",
+   "fixes": 11,
+   "km": 0.26,
+   "min": 0.2,
+   "dir": "E",
+   "kmh_mean": 71.3,
+   "kmh_p50": 75.6,
+   "kmh_p85": 81.5
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T19:57:42Z",
+   "end_utc": "2026-11-14T19:58:16Z",
+   "date_local": "2026-11-14",
+   "fixes": 29,
+   "km": 0.667,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 70.4,
+   "kmh_p50": 69.3,
+   "kmh_p85": 74.5
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T20:01:58Z",
+   "end_utc": "2026-11-14T20:02:32Z",
+   "date_local": "2026-11-14",
+   "fixes": 29,
+   "km": 0.323,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 34.6,
+   "kmh_p50": 43.5,
+   "kmh_p85": 51.5
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "start_utc": "2026-11-14T20:03:02Z",
+   "end_utc": "2026-11-14T20:03:33Z",
+   "date_local": "2026-11-14",
+   "fixes": 26,
+   "km": 0.445,
+   "min": 0.52,
+   "dir": "W",
+   "kmh_mean": 51.4,
+   "kmh_p50": 46.5,
+   "kmh_p85": 78.2
+  },
+  {
+   "file": "CX5_0112.CSV",
+   "start_utc": "2026-11-14T23:41:36Z",
+   "end_utc": "2026-11-14T23:42:10Z",
+   "date_local": "2026-11-15",
+   "fixes": 29,
+   "km": 0.807,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 85.4,
+   "kmh_p50": 86.5,
+   "kmh_p85": 87.2
+  },
+  {
+   "file": "CX5_0112.CSV",
+   "start_utc": "2026-11-14T23:42:40Z",
+   "end_utc": "2026-11-14T23:42:55Z",
+   "date_local": "2026-11-15",
+   "fixes": 14,
+   "km": 0.191,
+   "min": 0.25,
+   "dir": "E",
+   "kmh_mean": 45.9,
+   "kmh_p50": 51.3,
+   "kmh_p85": 60.7
+  },
+  {
+   "file": "CX5_0112.CSV",
+   "start_utc": "2026-11-15T00:15:34Z",
+   "end_utc": "2026-11-15T00:16:08Z",
+   "date_local": "2026-11-15",
+   "fixes": 29,
+   "km": 0.51,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 54.0,
+   "kmh_p50": 53.4,
+   "kmh_p85": 85.7
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-15T00:16:02Z",
+   "end_utc": "2026-11-15T00:16:08Z",
+   "date_local": "2026-11-15",
+   "fixes": 6,
+   "km": 0.07,
+   "min": 0.1,
+   "dir": "W",
+   "kmh_mean": 41.2,
+   "kmh_p50": 40.2,
+   "kmh_p85": 49.1
+  },
+  {
+   "file": "CX5_0113.CSV",
+   "start_utc": "2026-11-15T00:52:18Z",
+   "end_utc": "2026-11-15T00:53:08Z",
+   "date_local": "2026-11-15",
+   "fixes": 42,
+   "km": 1.002,
+   "min": 0.83,
+   "dir": "E",
+   "kmh_mean": 72.2,
+   "kmh_p50": 74.3,
+   "kmh_p85": 81.4
+  },
+  {
+   "file": "CX5_0113.CSV",
+   "start_utc": "2026-11-15T00:53:10Z",
+   "end_utc": "2026-11-15T00:53:15Z",
+   "date_local": "2026-11-15",
+   "fixes": 5,
+   "km": 0.093,
+   "min": 0.08,
+   "dir": "E",
+   "kmh_mean": 56.0,
+   "kmh_p50": 54.8,
+   "kmh_p85": 58.0
+  },
+  {
+   "file": "CX5_0114.CSV",
+   "start_utc": "2026-11-15T08:07:11Z",
+   "end_utc": "2026-11-15T08:07:37Z",
+   "date_local": "2026-11-15",
+   "fixes": 23,
+   "km": 0.408,
+   "min": 0.43,
+   "dir": "W",
+   "kmh_mean": 53.9,
+   "kmh_p50": 58.0,
+   "kmh_p85": 61.7
+  },
+  {
+   "file": "CX5_0114.CSV",
+   "start_utc": "2026-11-15T08:08:07Z",
+   "end_utc": "2026-11-15T08:08:12Z",
+   "date_local": "2026-11-15",
+   "fixes": 5,
+   "km": 0.062,
+   "min": 0.08,
+   "dir": "W",
+   "kmh_mean": 45.2,
+   "kmh_p50": 45.7,
+   "kmh_p85": 46.1
+  },
+  {
+   "file": "CX5_0114.CSV",
+   "start_utc": "2026-11-15T08:08:20Z",
+   "end_utc": "2026-11-15T08:08:42Z",
+   "date_local": "2026-11-15",
+   "fixes": 19,
+   "km": 0.339,
+   "min": 0.37,
+   "dir": "W",
+   "kmh_mean": 50.5,
+   "kmh_p50": 47.9,
+   "kmh_p85": 64.3
+  },
+  {
+   "file": "CX5_0114.CSV",
+   "start_utc": "2026-11-15T08:09:11Z",
+   "end_utc": "2026-11-15T08:09:46Z",
+   "date_local": "2026-11-15",
+   "fixes": 29,
+   "km": 0.798,
+   "min": 0.58,
+   "dir": "W",
+   "kmh_mean": 82.0,
+   "kmh_p50": 82.4,
+   "kmh_p85": 85.9
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T06:53:44Z",
+   "end_utc": "2026-11-16T06:54:18Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.594,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 62.9,
+   "kmh_p50": 62.9,
+   "kmh_p85": 71.3
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T06:54:48Z",
+   "end_utc": "2026-11-16T06:55:22Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.356,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 37.0,
+   "kmh_p50": 27.9,
+   "kmh_p85": 73.7
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T06:55:52Z",
+   "end_utc": "2026-11-16T06:56:08Z",
+   "date_local": "2026-11-16",
+   "fixes": 14,
+   "km": 0.101,
+   "min": 0.27,
+   "dir": "E",
+   "kmh_mean": 22.3,
+   "kmh_p50": 22.2,
+   "kmh_p85": 32.2
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T07:52:18Z",
+   "end_utc": "2026-11-16T07:52:52Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.65,
+   "min": 0.57,
+   "dir": "E",
+   "kmh_mean": 69.2,
+   "kmh_p50": 70.3,
+   "kmh_p85": 83.9
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T07:53:22Z",
+   "end_utc": "2026-11-16T07:53:28Z",
+   "date_local": "2026-11-16",
+   "fixes": 6,
+   "km": 0.112,
+   "min": 0.1,
+   "dir": "W",
+   "kmh_mean": 67.5,
+   "kmh_p50": 67.5,
+   "kmh_p85": 68.1
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T07:53:30Z",
+   "end_utc": "2026-11-16T07:53:43Z",
+   "date_local": "2026-11-16",
+   "fixes": 12,
+   "km": 0.203,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 51.8,
+   "kmh_p50": 54.3,
+   "kmh_p85": 59.7
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T07:53:46Z",
+   "end_utc": "2026-11-16T07:53:53Z",
+   "date_local": "2026-11-16",
+   "fixes": 7,
+   "km": 0.058,
+   "min": 0.12,
+   "dir": "W",
+   "kmh_mean": 26.4,
+   "kmh_p50": 25.0,
+   "kmh_p85": 30.3
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "start_utc": "2026-11-16T08:01:43Z",
+   "end_utc": "2026-11-16T08:02:17Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.751,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 80.9,
+   "kmh_p50": 79.5,
+   "kmh_p85": 86.2
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-16T08:02:12Z",
+   "end_utc": "2026-11-16T08:02:17Z",
+   "date_local": "2026-11-16",
+   "fixes": 5,
+   "km": 0.105,
+   "min": 0.08,
+   "dir": "W",
+   "kmh_mean": 75.8,
+   "kmh_p50": 75.1,
+   "kmh_p85": 77.5
+  },
+  {
+   "file": "CX5_0129.CSV",
+   "start_utc": "2026-11-16T20:17:11Z",
+   "end_utc": "2026-11-16T20:17:45Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.792,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 83.9,
+   "kmh_p50": 84.3,
+   "kmh_p85": 85.0
+  },
+  {
+   "file": "CX5_0129.CSV",
+   "start_utc": "2026-11-16T20:20:28Z",
+   "end_utc": "2026-11-16T20:21:02Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.14,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 14.7,
+   "kmh_p50": 17.0,
+   "kmh_p85": 19.7
+  },
+  {
+   "file": "CX5_0129.CSV",
+   "start_utc": "2026-11-16T20:21:32Z",
+   "end_utc": "2026-11-16T20:22:06Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.172,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 18.1,
+   "kmh_p50": 18.5,
+   "kmh_p85": 20.8
+  },
+  {
+   "file": "CX5_0129.CSV",
+   "start_utc": "2026-11-16T20:22:36Z",
+   "end_utc": "2026-11-16T20:23:10Z",
+   "date_local": "2026-11-16",
+   "fixes": 29,
+   "km": 0.503,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 53.3,
+   "kmh_p50": 51.1,
+   "kmh_p85": 61.2
+  },
+  {
+   "file": "CX5_0130.CSV",
+   "start_utc": "2026-11-17T08:07:43Z",
+   "end_utc": "2026-11-17T08:08:17Z",
+   "date_local": "2026-11-17",
+   "fixes": 29,
+   "km": 0.592,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 62.5,
+   "kmh_p50": 65.5,
+   "kmh_p85": 75.1
+  },
+  {
+   "file": "CX5_0130.CSV",
+   "start_utc": "2026-11-17T08:08:47Z",
+   "end_utc": "2026-11-17T08:08:57Z",
+   "date_local": "2026-11-17",
+   "fixes": 9,
+   "km": 0.211,
+   "min": 0.17,
+   "dir": "W",
+   "kmh_mean": 75.8,
+   "kmh_p50": 75.9,
+   "kmh_p85": 76.7
+  },
+  {
+   "file": "CX5_0130.CSV",
+   "start_utc": "2026-11-17T08:08:59Z",
+   "end_utc": "2026-11-17T08:09:21Z",
+   "date_local": "2026-11-17",
+   "fixes": 19,
+   "km": 0.446,
+   "min": 0.37,
+   "dir": "W",
+   "kmh_mean": 70.0,
+   "kmh_p50": 68.7,
+   "kmh_p85": 73.8
+  },
+  {
+   "file": "CX5_0130.CSV",
+   "start_utc": "2026-11-17T08:09:51Z",
+   "end_utc": "2026-11-17T08:10:19Z",
+   "date_local": "2026-11-17",
+   "fixes": 24,
+   "km": 0.583,
+   "min": 0.47,
+   "dir": "W",
+   "kmh_mean": 74.5,
+   "kmh_p50": 86.3,
+   "kmh_p85": 86.7
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "start_utc": "2026-11-18T07:33:45Z",
+   "end_utc": "2026-11-18T07:34:11Z",
+   "date_local": "2026-11-18",
+   "fixes": 23,
+   "km": 0.495,
+   "min": 0.43,
+   "dir": "W",
+   "kmh_mean": 64.5,
+   "kmh_p50": 71.5,
+   "kmh_p85": 75.3
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "start_utc": "2026-11-18T07:34:43Z",
+   "end_utc": "2026-11-18T07:35:01Z",
+   "date_local": "2026-11-18",
+   "fixes": 16,
+   "km": 0.4,
+   "min": 0.3,
+   "dir": "W",
+   "kmh_mean": 72.0,
+   "kmh_p50": 68.9,
+   "kmh_p85": 79.5
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "start_utc": "2026-11-18T07:35:03Z",
+   "end_utc": "2026-11-18T07:35:15Z",
+   "date_local": "2026-11-18",
+   "fixes": 11,
+   "km": 0.281,
+   "min": 0.2,
+   "dir": "W",
+   "kmh_mean": 77.6,
+   "kmh_p50": 79.3,
+   "kmh_p85": 80.3
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "start_utc": "2026-11-18T07:35:45Z",
+   "end_utc": "2026-11-18T07:36:10Z",
+   "date_local": "2026-11-18",
+   "fixes": 21,
+   "km": 0.581,
+   "min": 0.42,
+   "dir": "W",
+   "kmh_mean": 83.8,
+   "kmh_p50": 84.0,
+   "kmh_p85": 84.3
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "start_utc": "2026-11-18T07:36:12Z",
+   "end_utc": "2026-11-18T07:36:19Z",
+   "date_local": "2026-11-18",
+   "fixes": 7,
+   "km": 0.115,
+   "min": 0.12,
+   "dir": "W",
+   "kmh_mean": 51.2,
+   "kmh_p50": 47.5,
+   "kmh_p85": 67.4
+  },
+  {
+   "file": "CX5_0139.CSV",
+   "start_utc": "2026-11-18T13:33:05Z",
+   "end_utc": "2026-11-18T13:33:22Z",
+   "date_local": "2026-11-18",
+   "fixes": 15,
+   "km": 0.09,
+   "min": 0.28,
+   "dir": "W",
+   "kmh_mean": 18.0,
+   "kmh_p50": 19.9,
+   "kmh_p85": 24.1
+  },
+  {
+   "file": "CX5_0139.CSV",
+   "start_utc": "2026-11-18T13:33:26Z",
+   "end_utc": "2026-11-18T13:33:37Z",
+   "date_local": "2026-11-18",
+   "fixes": 10,
+   "km": 0.057,
+   "min": 0.18,
+   "dir": "W",
+   "kmh_mean": 15.3,
+   "kmh_p50": 15.4,
+   "kmh_p85": 19.9
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:53:54Z",
+   "end_utc": "2026-11-18T17:54:23Z",
+   "date_local": "2026-11-18",
+   "fixes": 25,
+   "km": 0.2,
+   "min": 0.48,
+   "dir": "W",
+   "kmh_mean": 23.0,
+   "kmh_p50": 23.3,
+   "kmh_p85": 32.9
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:54:50Z",
+   "end_utc": "2026-11-18T17:55:28Z",
+   "date_local": "2026-11-18",
+   "fixes": 32,
+   "km": 0.142,
+   "min": 0.63,
+   "dir": "W",
+   "kmh_mean": 13.1,
+   "kmh_p50": 13.9,
+   "kmh_p85": 19.7
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:55:41Z",
+   "end_utc": "2026-11-18T17:55:54Z",
+   "date_local": "2026-11-18",
+   "fixes": 12,
+   "km": 0.043,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 12.1,
+   "kmh_p50": 13.1,
+   "kmh_p85": 13.2
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:56:00Z",
+   "end_utc": "2026-11-18T17:56:32Z",
+   "date_local": "2026-11-18",
+   "fixes": 27,
+   "km": 0.119,
+   "min": 0.53,
+   "dir": "W",
+   "kmh_mean": 12.9,
+   "kmh_p50": 14.7,
+   "kmh_p85": 17.6
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:56:52Z",
+   "end_utc": "2026-11-18T17:57:04Z",
+   "date_local": "2026-11-18",
+   "fixes": 11,
+   "km": 0.064,
+   "min": 0.2,
+   "dir": "W",
+   "kmh_mean": 16.6,
+   "kmh_p50": 16.9,
+   "kmh_p85": 17.7
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:57:15Z",
+   "end_utc": "2026-11-18T17:57:29Z",
+   "date_local": "2026-11-18",
+   "fixes": 13,
+   "km": 0.121,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 28.0,
+   "kmh_p50": 26.1,
+   "kmh_p85": 39.6
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:58:05Z",
+   "end_utc": "2026-11-18T17:58:39Z",
+   "date_local": "2026-11-18",
+   "fixes": 29,
+   "km": 0.523,
+   "min": 0.57,
+   "dir": "W",
+   "kmh_mean": 55.3,
+   "kmh_p50": 58.8,
+   "kmh_p85": 66.4
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "start_utc": "2026-11-18T17:59:09Z",
+   "end_utc": "2026-11-18T17:59:31Z",
+   "date_local": "2026-11-18",
+   "fixes": 19,
+   "km": 0.091,
+   "min": 0.37,
+   "dir": "W",
+   "kmh_mean": 15.1,
+   "kmh_p50": 15.1,
+   "kmh_p85": 21.7
+  },
+  {
+   "file": "CX5_0145.CSV",
+   "start_utc": "2026-11-19T07:57:07Z",
+   "end_utc": "2026-11-19T07:57:30Z",
+   "date_local": "2026-11-19",
+   "fixes": 20,
+   "km": 0.551,
+   "min": 0.38,
+   "dir": "W",
+   "kmh_mean": 88.6,
+   "kmh_p50": 86.2,
+   "kmh_p85": 86.9
+  },
+  {
+   "file": "CX5_0145.CSV",
+   "start_utc": "2026-11-19T07:57:33Z",
+   "end_utc": "2026-11-19T07:57:40Z",
+   "date_local": "2026-11-19",
+   "fixes": 7,
+   "km": 0.121,
+   "min": 0.12,
+   "dir": "W",
+   "kmh_mean": 55.6,
+   "kmh_p50": 54.3,
+   "kmh_p85": 71.6
+  },
+  {
+   "file": "CX5_0169.CSV",
+   "start_utc": "2026-11-20T09:10:45Z",
+   "end_utc": "2026-11-20T09:10:54Z",
+   "date_local": "2026-11-20",
+   "fixes": 8,
+   "km": 0.093,
+   "min": 0.15,
+   "dir": "W",
+   "kmh_mean": 33.4,
+   "kmh_p50": 33.3,
+   "kmh_p85": 35.5
+  },
+  {
+   "file": "CX5_0176.CSV",
+   "start_utc": "2026-11-20T13:31:09Z",
+   "end_utc": "2026-11-20T13:31:19Z",
+   "date_local": "2026-11-20",
+   "fixes": 10,
+   "km": 0.084,
+   "min": 0.17,
+   "dir": "W",
+   "kmh_mean": 25.6,
+   "kmh_p50": 27.1,
+   "kmh_p85": 31.5
+  },
+  {
+   "file": "CX5_0176.CSV",
+   "start_utc": "2026-11-20T13:31:24Z",
+   "end_utc": "2026-11-20T13:31:29Z",
+   "date_local": "2026-11-20",
+   "fixes": 5,
+   "km": 0.036,
+   "min": 0.08,
+   "dir": "W",
+   "kmh_mean": 21.7,
+   "kmh_p50": 21.4,
+   "kmh_p85": 22.7
+  },
+  {
+   "file": "CX5_0176.CSV",
+   "start_utc": "2026-11-20T13:31:59Z",
+   "end_utc": "2026-11-20T13:32:11Z",
+   "date_local": "2026-11-20",
+   "fixes": 11,
+   "km": 0.147,
+   "min": 0.2,
+   "dir": "W",
+   "kmh_mean": 43.9,
+   "kmh_p50": 45.9,
+   "kmh_p85": 48.6
+  },
+  {
+   "file": "CX5_0176.CSV",
+   "start_utc": "2026-11-20T13:32:15Z",
+   "end_utc": "2026-11-20T13:32:33Z",
+   "date_local": "2026-11-20",
+   "fixes": 16,
+   "km": 0.346,
+   "min": 0.3,
+   "dir": "W",
+   "kmh_mean": 64.5,
+   "kmh_p50": 60.0,
+   "kmh_p85": 72.2
+  },
+  {
+   "file": "CX5_0177.CSV",
+   "start_utc": "2026-11-20T13:34:11Z",
+   "end_utc": "2026-11-20T13:34:29Z",
+   "date_local": "2026-11-20",
+   "fixes": 16,
+   "km": 0.357,
+   "min": 0.3,
+   "dir": "W",
+   "kmh_mean": 67.4,
+   "kmh_p50": 70.9,
+   "kmh_p85": 72.7
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-22T08:06:12Z",
+   "end_utc": "2026-11-22T08:06:11Z",
+   "date_local": "2026-11-22",
+   "fixes": 12,
+   "km": 0.236,
+   "min": -0.02,
+   "dir": "E",
+   "kmh_mean": 65.3,
+   "kmh_p50": 65.2,
+   "kmh_p85": 68.0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-23T07:47:49Z",
+   "end_utc": "2026-11-23T07:47:57Z",
+   "date_local": "2026-11-23",
+   "fixes": 7,
+   "km": 0.063,
+   "min": 0.13,
+   "dir": "W",
+   "kmh_mean": 24.6,
+   "kmh_p50": 20.9,
+   "kmh_p85": 34.0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-23T07:49:37Z",
+   "end_utc": "2026-11-23T07:49:48Z",
+   "date_local": "2026-11-23",
+   "fixes": 10,
+   "km": 0.265,
+   "min": 0.18,
+   "dir": "E",
+   "kmh_mean": 86.7,
+   "kmh_p50": 86.6,
+   "kmh_p85": 87.3
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-25T07:58:49Z",
+   "end_utc": "2026-11-25T07:59:02Z",
+   "date_local": "2026-11-25",
+   "fixes": 12,
+   "km": 0.258,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 71.2,
+   "kmh_p50": 71.7,
+   "kmh_p85": 74.1
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-25T16:24:40Z",
+   "end_utc": "2026-11-25T16:24:48Z",
+   "date_local": "2026-11-25",
+   "fixes": 7,
+   "km": 0.089,
+   "min": 0.13,
+   "dir": "W",
+   "kmh_mean": 39.2,
+   "kmh_p50": 39.6,
+   "kmh_p85": 42.6
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-26T06:23:38Z",
+   "end_utc": "2026-11-26T06:23:52Z",
+   "date_local": "2026-11-26",
+   "fixes": 12,
+   "km": 0.156,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 39.9,
+   "kmh_p50": 37.7,
+   "kmh_p85": 44.1
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-26T07:31:28Z",
+   "end_utc": "2026-11-26T07:31:32Z",
+   "date_local": "2026-11-26",
+   "fixes": 5,
+   "km": 0.035,
+   "min": 0.07,
+   "dir": "W",
+   "kmh_mean": 31.5,
+   "kmh_p50": 30.0,
+   "kmh_p85": 36.0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-26T08:12:10Z",
+   "end_utc": "2026-11-26T08:12:23Z",
+   "date_local": "2026-11-26",
+   "fixes": 12,
+   "km": 0.311,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 85.9,
+   "kmh_p50": 86.1,
+   "kmh_p85": 86.8
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-28T09:52:09Z",
+   "end_utc": "2026-11-28T09:52:18Z",
+   "date_local": "2026-11-28",
+   "fixes": 9,
+   "km": 0.154,
+   "min": 0.15,
+   "dir": "W",
+   "kmh_mean": 51.4,
+   "kmh_p50": 50.5,
+   "kmh_p85": 62.2
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-28T10:31:10Z",
+   "end_utc": "2026-11-28T10:31:23Z",
+   "date_local": "2026-11-28",
+   "fixes": 12,
+   "km": 0.263,
+   "min": 0.22,
+   "dir": "E",
+   "kmh_mean": 72.6,
+   "kmh_p50": 76.7,
+   "kmh_p85": 82.3
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-28T12:24:59Z",
+   "end_utc": "2026-11-28T12:25:13Z",
+   "date_local": "2026-11-28",
+   "fixes": 12,
+   "km": 0.253,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 65.5,
+   "kmh_p50": 67.0,
+   "kmh_p85": 70.7
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-29T07:27:58Z",
+   "end_utc": "2026-11-29T07:28:11Z",
+   "date_local": "2026-11-29",
+   "fixes": 12,
+   "km": 0.269,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 74.6,
+   "kmh_p50": 73.6,
+   "kmh_p85": 81.3
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-11-30T07:42:34Z",
+   "end_utc": "2026-11-30T07:42:47Z",
+   "date_local": "2026-11-30",
+   "fixes": 12,
+   "km": 0.251,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 69.5,
+   "kmh_p50": 68.8,
+   "kmh_p85": 74.5
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-01T07:39:07Z",
+   "end_utc": "2026-12-01T07:39:18Z",
+   "date_local": "2026-12-01",
+   "fixes": 10,
+   "km": 0.124,
+   "min": 0.18,
+   "dir": "W",
+   "kmh_mean": 35.0,
+   "kmh_p50": 35.7,
+   "kmh_p85": 39.9
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-03T05:16:40Z",
+   "end_utc": "2026-12-03T05:16:54Z",
+   "date_local": "2026-12-03",
+   "fixes": 12,
+   "km": 0.063,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 16.4,
+   "kmh_p50": 13.9,
+   "kmh_p85": 25.2
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-03T08:08:06Z",
+   "end_utc": "2026-12-03T08:08:15Z",
+   "date_local": "2026-12-03",
+   "fixes": 9,
+   "km": 0.169,
+   "min": 0.15,
+   "dir": "W",
+   "kmh_mean": 68.0,
+   "kmh_p50": 66.9,
+   "kmh_p85": 72.0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-04T06:59:59Z",
+   "end_utc": "2026-12-04T07:00:12Z",
+   "date_local": "2026-12-04",
+   "fixes": 12,
+   "km": 0.281,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 77.9,
+   "kmh_p50": 79.3,
+   "kmh_p85": 86.2
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-05T17:29:56Z",
+   "end_utc": "2026-12-05T17:30:09Z",
+   "date_local": "2026-12-05",
+   "fixes": 12,
+   "km": 0.296,
+   "min": 0.22,
+   "dir": "E",
+   "kmh_mean": 81.9,
+   "kmh_p50": 86.1,
+   "kmh_p85": 86.9
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-06T08:05:40Z",
+   "end_utc": "2026-12-06T08:05:54Z",
+   "date_local": "2026-12-06",
+   "fixes": 12,
+   "km": 0.202,
+   "min": 0.23,
+   "dir": "W",
+   "kmh_mean": 51.6,
+   "kmh_p50": 49.5,
+   "kmh_p85": 65.0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-06T18:01:50Z",
+   "end_utc": "2026-12-06T18:02:03Z",
+   "date_local": "2026-12-06",
+   "fixes": 12,
+   "km": 0.147,
+   "min": 0.22,
+   "dir": "W",
+   "kmh_mean": 41.9,
+   "kmh_p50": 44.5,
+   "kmh_p85": 54.5
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "start_utc": "2026-12-07T03:11:16Z",
+   "end_utc": "2026-12-07T03:11:30Z",
+   "date_local": "2026-12-07",
+   "fixes": 12,
+   "km": 0.336,
+   "min": 0.23,
+   "dir": "E",
+   "kmh_mean": 86.4,
+   "kmh_p50": 86.5,
+   "kmh_p85": 86.7
+  }
+ ],
+ "per_file": [
+  {
+   "file": "CX5_0000.CSV",
+   "fixes": 22,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0001.CSV",
+   "fixes": 4113,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0002.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0003.CSV",
+   "fixes": 1724,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0004.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0005.CSV",
+   "fixes": 8,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0006.CSV",
+   "fixes": 65,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0007.CSV",
+   "fixes": 62,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0008.CSV",
+   "fixes": 65,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0009.CSV",
+   "fixes": 19,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0010.CSV",
+   "fixes": 91,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0011.CSV",
+   "fixes": 106,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0012.CSV",
+   "fixes": 101,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0013.CSV",
+   "fixes": 101,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0014.CSV",
+   "fixes": 4,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0015.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0016.CSV",
+   "fixes": 1711,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0017.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0018.CSV",
+   "fixes": 135,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0019.CSV",
+   "fixes": 10,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0020.CSV",
+   "fixes": 288,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0021.CSV",
+   "fixes": 81,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0021.CSV.CSV",
+   "fixes": 74,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0022.CSV",
+   "fixes": 287,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0023.CSV",
+   "fixes": 78,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0024.CSV",
+   "fixes": 2261,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0025.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0026.CSV",
+   "fixes": 87,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0027.CSV",
+   "fixes": 40,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0028.CSV",
+   "fixes": 22,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0029.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0030.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0031.CSV",
+   "fixes": 29,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0032.CSV",
+   "fixes": 128,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0033.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0034.CSV",
+   "fixes": 64,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0035.CSV",
+   "fixes": 116,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0036.CSV",
+   "fixes": 57,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0037.CSV",
+   "fixes": 228,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0038.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0039.CSV",
+   "fixes": 118,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0040.CSV",
+   "fixes": 48,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0041.CSV",
+   "fixes": 184,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0042.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0043.CSV",
+   "fixes": 71,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0044.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0045.CSV",
+   "fixes": 113,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0046.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0047.CSV",
+   "fixes": 44,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0048.CSV",
+   "fixes": 118,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0049.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0050.CSV",
+   "fixes": 234,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0051.CSV",
+   "fixes": 44402,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0052.CSV",
+   "fixes": 2236,
+   "on_anas": 291,
+   "km": 5.158
+  },
+  {
+   "file": "CX5_0053.CSV",
+   "fixes": 233,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0054.CSV",
+   "fixes": 1349,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0055.CSV",
+   "fixes": 205,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0056.CSV",
+   "fixes": 65,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0057.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0058.CSV",
+   "fixes": 1,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0059.CSV",
+   "fixes": 1665,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0060.CSV",
+   "fixes": 443,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0061.CSV",
+   "fixes": 98,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0062.CSV",
+   "fixes": 283,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0063.CSV",
+   "fixes": 48,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0064.CSV",
+   "fixes": 1658,
+   "on_anas": 269,
+   "km": 4.053
+  },
+  {
+   "file": "CX5_0065.CSV",
+   "fixes": 1595,
+   "on_anas": 15,
+   "km": 0.107
+  },
+  {
+   "file": "CX5_0066.CSV",
+   "fixes": 1708,
+   "on_anas": 600,
+   "km": 7.104
+  },
+  {
+   "file": "CX5_0067.CSV",
+   "fixes": 1523,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0068.CSV",
+   "fixes": 1506,
+   "on_anas": 184,
+   "km": 1.983
+  },
+  {
+   "file": "CX5_0069.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0070.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0071.CSV",
+   "fixes": 46,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0072.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0073.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0074.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0075.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0076.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0077.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0078.CSV",
+   "fixes": 8,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0079.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0080.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0081.CSV",
+   "fixes": 2172,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0082.CSV",
+   "fixes": 343,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0083.CSV",
+   "fixes": 359,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0084.CSV",
+   "fixes": 174,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0085.CSV",
+   "fixes": 230,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0086.CSV",
+   "fixes": 178,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0087.CSV",
+   "fixes": 29,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0088.CSV",
+   "fixes": 80,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0089.CSV",
+   "fixes": 127,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0090.CSV",
+   "fixes": 281,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0091.CSV",
+   "fixes": 220,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0092.CSV",
+   "fixes": 261,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0093.CSV",
+   "fixes": 176,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0094.CSV",
+   "fixes": 55,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0095.CSV",
+   "fixes": 131,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0096.CSV",
+   "fixes": 51,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0097.CSV",
+   "fixes": 55,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0098.CSV",
+   "fixes": 175,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0099.CSV",
+   "fixes": 1928,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0100.CSV",
+   "fixes": 1263,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0101.CSV",
+   "fixes": 1246,
+   "on_anas": 58,
+   "km": 1.1
+  },
+  {
+   "file": "CX5_0102.CSV",
+   "fixes": 935,
+   "on_anas": 139,
+   "km": 2.474
+  },
+  {
+   "file": "CX5_0103.CSV",
+   "fixes": 825,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0104.CSV",
+   "fixes": 232,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0105.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0106.CSV",
+   "fixes": 82,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0107.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0108.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0109.CSV",
+   "fixes": 328,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0110.CSV",
+   "fixes": 598,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0111.CSV",
+   "fixes": 4504,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0112.CSV",
+   "fixes": 465,
+   "on_anas": 73,
+   "km": 1.508
+  },
+  {
+   "file": "CX5_0113.CSV",
+   "fixes": 383,
+   "on_anas": 48,
+   "km": 1.095
+  },
+  {
+   "file": "CX5_0114.CSV",
+   "fixes": 187,
+   "on_anas": 76,
+   "km": 1.607
+  },
+  {
+   "file": "CX5_0115.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0116.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0117.CSV",
+   "fixes": 1429,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0118.CSV",
+   "fixes": 184,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0119.CSV",
+   "fixes": 731,
+   "on_anas": 157,
+   "km": 2.825
+  },
+  {
+   "file": "CX5_0120.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0121.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0122.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0123.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0124.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0125.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0126.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0127.CSV",
+   "fixes": 340,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0128.CSV",
+   "fixes": 731,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0129.CSV",
+   "fixes": 951,
+   "on_anas": 117,
+   "km": 1.607
+  },
+  {
+   "file": "CX5_0130.CSV",
+   "fixes": 152,
+   "on_anas": 81,
+   "km": 1.832
+  },
+  {
+   "file": "CX5_0131.CSV",
+   "fixes": 1154,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0132.CSV",
+   "fixes": 1242,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0133.CSV",
+   "fixes": 1267,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0134.CSV",
+   "fixes": 1323,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0135.CSV",
+   "fixes": 1321,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0136.CSV",
+   "fixes": 1324,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0137.CSV",
+   "fixes": 998,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0138.CSV",
+   "fixes": 126,
+   "on_anas": 78,
+   "km": 1.872
+  },
+  {
+   "file": "CX5_0139.CSV",
+   "fixes": 1141,
+   "on_anas": 25,
+   "km": 0.147
+  },
+  {
+   "file": "CX5_0140.CSV",
+   "fixes": 1330,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0141.CSV",
+   "fixes": 1328,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0142.CSV",
+   "fixes": 1318,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0143.CSV",
+   "fixes": 658,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0144.CSV",
+   "fixes": 362,
+   "on_anas": 177,
+   "km": 1.303
+  },
+  {
+   "file": "CX5_0145.CSV",
+   "fixes": 87,
+   "on_anas": 28,
+   "km": 0.672
+  },
+  {
+   "file": "CX5_0146.CSV",
+   "fixes": 148,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0147.CSV",
+   "fixes": 1181,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0148.CSV",
+   "fixes": 1331,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0149.CSV",
+   "fixes": 1336,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0150.CSV",
+   "fixes": 1325,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0151.CSV",
+   "fixes": 1326,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0152.CSV",
+   "fixes": 1328,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0153.CSV",
+   "fixes": 1319,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0154.CSV",
+   "fixes": 1321,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0155.CSV",
+   "fixes": 1325,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0156.CSV",
+   "fixes": 1327,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0157.CSV",
+   "fixes": 1324,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0158.CSV",
+   "fixes": 1323,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0159.CSV",
+   "fixes": 1326,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0160.CSV",
+   "fixes": 1325,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0161.CSV",
+   "fixes": 1326,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0162.CSV",
+   "fixes": 1326,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0163.CSV",
+   "fixes": 1316,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0164.CSV",
+   "fixes": 1326,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0165.CSV",
+   "fixes": 1270,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0166.CSV",
+   "fixes": 1250,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0167.CSV",
+   "fixes": 1322,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0168.CSV",
+   "fixes": 1314,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0169.CSV",
+   "fixes": 1309,
+   "on_anas": 8,
+   "km": 0.093
+  },
+  {
+   "file": "CX5_0170.CSV",
+   "fixes": 1320,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0171.CSV",
+   "fixes": 1321,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0172.CSV",
+   "fixes": 1322,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0173.CSV",
+   "fixes": 1322,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0174.CSV",
+   "fixes": 1320,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0175.CSV",
+   "fixes": 1312,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0176.CSV",
+   "fixes": 308,
+   "on_anas": 42,
+   "km": 0.612
+  },
+  {
+   "file": "CX5_0177.CSV",
+   "fixes": 1128,
+   "on_anas": 22,
+   "km": 0.357
+  },
+  {
+   "file": "CX5_0178.CSV",
+   "fixes": 1478,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0179.CSV",
+   "fixes": 1161,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0180.CSV",
+   "fixes": 1069,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0181.CSV",
+   "fixes": 1101,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0182.CSV",
+   "fixes": 621,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0183.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0184.CSV",
+   "fixes": 2,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0185.CSV",
+   "fixes": 172,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0186.CSV",
+   "fixes": 0,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0187.CSV",
+   "fixes": 172,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0188.CSV",
+   "fixes": 43,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0189.CSV",
+   "fixes": 155,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0190.CSV",
+   "fixes": 15581,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0191.CSV",
+   "fixes": 13428,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0192.CSV",
+   "fixes": 8,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0222.CSV",
+   "fixes": 279,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0223.CSV",
+   "fixes": 560,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_0224.CSV",
+   "fixes": 27,
+   "on_anas": 0,
+   "km": 0
+  },
+  {
+   "file": "CX5_CELL.CSV",
+   "fixes": 256606,
+   "on_anas": 335,
+   "km": 4.397
+  }
+ ]
+}

@@ -355,7 +355,7 @@
         for (var z = 0; z < tr0.length; z++) { if (tr0[z][0] >= want) { S.idx = z; break; } }
         S.vt = tr0[S.idx][0];
       }
-      resize(); setSeg('all'); extendPath(S.idx);
+      resize(); setSeg('all'); extendPath(S.idx); updateHud(S.idx);
       requestAnimationFrame(frame); requestAnimationFrame(tick);
 
       $('#play').onclick = function () {
@@ -377,7 +377,7 @@
         f = Math.min(1, Math.max(0, f));
         var n = S.data.trace.p.length - 1;
         S.idx = Math.round(f * n); S.vt = S.data.trace.p[S.idx][0];
-        resetPath(); extendPath(S.idx);
+        resetPath(); extendPath(S.idx); updateHud(S.idx);
       };
       $$('[data-goto]').forEach(function (b) {
         b.onclick = function () { goto(b.getAttribute('data-goto')); };

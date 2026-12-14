@@ -7,7 +7,7 @@
 <meta name="description" content="ديمو خدمة انسياب: قرار إغلاق تقاطع يقاس على شبكة محاكاة معايَرة بجلسة قياس ميدانية على طريق أنس بن مالك بالرياض — قياس، معايرة، بدائل، وقرار بالمقاييس نفسها.">
 <script>window.addEventListener("error",function(e){document.title="JSERR "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno;});</script>
 <link rel="stylesheet" href="assets/style.css?v=1b162a">
-<link rel="stylesheet" href="assets/ui.css?v=600a">
+<link rel="stylesheet" href="assets/ui.css?v=612a">
 <link rel="stylesheet" href="assets/service.css?v=20261205a">
 </head>
 <body class="app2">
@@ -343,9 +343,9 @@
     <div class="head">
       <div>
         <h1>جولات طريق أنس بن مالك — الشرق ← الغرب</h1>
-        <p>جولات متعددة على الممر خلال جلسة قياس واحدة، مسجّلة على جهاز القياس المثبّت في المركبة.</p>
+        <p>جولات متعددة على الممر خلال جلسة قياس واحدة، ثم سجل اللوحة نفسه بعدها: عبور متكرّر على الممر أيامًا متتالية.</p>
       </div>
-      <span class="pill">جولات متعددة · جلسة واحدة</span>
+      <span class="pill">جلسة قياس · سجل لوحة مستمر</span>
     </div>
     <div class="player">
       <div class="screen"><video src="media/anas_trip.mp4" poster="images/poster_anas.jpg" controls playsinline preload="metadata"></video></div>
@@ -361,6 +361,13 @@
       </div>
     </div>
     <div class="cards metrics" id="trip-cards"></div>
+    <h2>سجل اللوحة بعد جلسة القياس — عبور متكرّر على الممر</h2>
+    <div class="card cl">
+      <p class="lead" id="cl-lead" style="margin-top:0">…</p>
+      <div class="cards metrics" id="cl-kpis"></div>
+      <div style="max-height:360px;overflow:auto;margin-top:12px" id="cl-table"></div>
+      <p class="note" id="cl-source" style="margin:10px 0 0">…</p>
+    </div>
   </section>
 
   <!-- ═══ التحقق الميداني (أرقامه من data/validation.json) ═══ -->
@@ -448,6 +455,7 @@
 <script src="assets/service.js?v=20261205a" defer></script>
 <script src="assets/solutions.js?v=20261205a" defer></script>
 <script src="assets/validation.js?v=e3d7db" defer></script>
-<script src="assets/app2.js?v=600b" defer></script>
+<script src="assets/app2.js?v=613a" defer></script>
+<script src="assets/corridor_log.js?v=20261214d" defer></script>
 </body>
 </html>

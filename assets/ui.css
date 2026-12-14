@@ -123,7 +123,9 @@ body.app2{
 .app2 .bar select{
   background:#0f1620; color:var(--ink); border:1px solid var(--line); border-radius:9px;
   padding:6px 9px; font-family:inherit; font-size:13px;
+  flex:0 0 auto; width:auto; min-width:78px;   /* بلا هذا يمتصّ المحدِّد عرض الشريط فيصير المسار صفرًا */
 }
+.app2 .bar .track{min-width:140px}
 
 /* ── اللوحة الجانبية ── */
 .app2 .panel{
@@ -209,6 +211,13 @@ body.app2{
 .app2 #view-validation table.vtab th{color:var(--muted);background:transparent;border-bottom:1px solid var(--line);font-weight:600}
 .app2 #view-validation table.vtab td{background:transparent;border-bottom:1px solid rgba(27,37,48,.8)}
 .app2 #view-validation table.vtab td.n{direction:ltr;unicode-bidi:isolate;text-align:left;font-variant-numeric:tabular-nums}
+.app2 #view-trip .card.cl{background:#0b1119;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.app2 #view-trip .card.cl .lead,.app2 #view-trip .card.cl .note{color:var(--muted)}
+.app2 #view-trip table.vtab tr.base td{color:var(--dim)}
+.app2 #view-trip table.vtab{color:var(--ink);background:transparent;border-collapse:collapse}
+.app2 #view-trip table.vtab th{color:var(--muted);background:transparent;border-bottom:1px solid var(--line);font-weight:600}
+.app2 #view-trip table.vtab td{background:transparent;border-bottom:1px solid rgba(27,37,48,.8)}
+.app2 #view-trip table.vtab td.n{direction:ltr;unicode-bidi:isolate;text-align:left;font-variant-numeric:tabular-nums}
 
 /* ── الممر كمرحلة أولى من التوأم الرقمي (تبويب التحقق) ── */
 .app2 .twincall{

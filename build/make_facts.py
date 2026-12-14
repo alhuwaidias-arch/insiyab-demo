@@ -19,6 +19,30 @@ def main():
     dmg = load("damage.json")["damage"]
     trips = load("trips.json")["trips"]
 
+    def corridor_facts():
+        # سجل اللوحة على الممر بعد جلسة القياس — من corridor_log.json كما هو
+        try:
+            cl = load("corridor_log.json")
+        except OSError:
+            return {}
+        t, a, s = cl["totals"], cl["after"], cl["session"]
+        return {
+            "corridor": cl["corridor"],
+            "source": cl["source"],
+            "files": t["files"],
+            "gnss_fix_rows": t["gnss_fix_rows"],
+            "fixes": t["fixes"],
+            "km": t["km"],
+            "visits": t["visits"],
+            "days": t["days"],
+            "first_day": t["first_day"],
+            "last_day": t["last_day"],
+            "session": {"from": s["from"], "to": s["to"], "visits": s["visits"], "km": s["km"]},
+            "after": {"from": a["from"], "to": a["to"], "days": a["days"],
+                      "visits": a["visits"], "km": a["km"]},
+            "rule": cl["rule"],
+        }
+
     def arm_stats(a):
         s = arms[a]["stats"]
         out = {}
@@ -58,13 +82,15 @@ def main():
         "banned_numbers": canon.get("banned", []),
         "policy": canon.get("policy"),
         "limits": canon.get("limits", []),
+        "corridor_log": corridor_facts(),
     }
     p = os.path.join(D, "ai_facts.json")
     with open(p, "w", encoding="utf-8") as f:
         json.dump(facts, f, ensure_ascii=False, indent=1)
     print("OK", p, os.path.getsize(p), "bytes",
           "| arms:", ",".join(facts["arms"]), "| canon:", len(facts["canon_numbers"]),
-          "| limits:", len(facts["limits"]))
+          "| limits:", len(facts["limits"]),
+          "| corridor_log:", "yes" if facts.get("corridor_log") else "no")
 
 
 if __name__ == "__main__":

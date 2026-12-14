@@ -48,7 +48,7 @@ def main() -> int:
 
     # 3) أرقام مكتوبة بيد في النصوص: «ساعة تأخير» مع قيمة حرفية، أو نسبة مئوية حرفية للإغلاق
     hand = re.compile(r"[+±]?\d[\d,.]*\s*(?:ساعة|%)")
-    for name in ("solutions.js", "app2.js", "service.js", "validation.js"):
+    for name in ("solutions.js", "app2.js", "service.js", "validation.js", "corridor_log.js"):
         p = os.path.join(ROOT, "assets", name)
         if not os.path.exists(p):
             continue
