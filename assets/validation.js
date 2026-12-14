@@ -58,7 +58,7 @@
         '<source src="' + v.video.src + '" type="video/mp4"></video>' +
         '<p class="note" style="margin:10px 0 0">' + v.video.seconds + " ثانية · سرعة ×" +
         v.video.speedup + " · " + fmt(v.video.bytes) + " بايت · <span class=\"mono\">sha256 " +
-        v.video.sha16 + "…</span> · الأثر الأخضر مقيس، الأزرق وقوف، الكهرماني سرعة عالية</p>";
+        v.video.sha16 + "…</span> · الأخضر مسار سالك بسرعة عالية · الكهرماني سرعة متوسطة · الأحمر سرعة منخفضة — مقطع العبور على طريق أنس بن مالك</p>";
 
       var lim = document.getElementById("v-limits");
       v.limits.forEach(function (t) {

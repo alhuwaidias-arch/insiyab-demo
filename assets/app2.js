@@ -294,10 +294,10 @@
 
     var p = d.trace.p, dur = (d.trace.t1 - d.trace.t0);
     var kv = $('#trip-kv'); kv.innerHTML = '';
-    [['بداية الجلسة (محلي)', hhmmss(d.trace.t0)],
-     ['نهاية الجلسة (محلي)', hhmmss(d.trace.t1)],
+    [['بداية المقطع على الممر (محلي)', hhmmss(d.trace.t0)],
+     ['نهاية المقطع على الممر (محلي)', hhmmss(d.trace.t1)],
      ['المدة', Math.floor(dur / 3600) + ' س ' + Math.round((dur % 3600) / 60) + ' د'],
-     ['نقاط المسار المسجّل', p.length.toLocaleString('en-US')],
+     ['نقاط المقطع على الممر', p.length.toLocaleString('en-US')],
      ['أعلى سرعة مسجّلة', fmt(Math.max.apply(null, p.map(function (x) { return x[3]; })), 1) + ' كم/س'],
      ['شارع الممر', d.corridor + ' · ' + fmt(d.corridor_km, 2) + ' كم'],
      ['مقاطع مقاسة على الممر', d.totals.stretches + ' مقطعًا متصلًا'],

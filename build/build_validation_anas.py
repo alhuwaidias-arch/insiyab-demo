@@ -41,6 +41,9 @@ def build():
     tm = json.load(open(TIM, encoding='utf-8'))
     tr = an['trace']
     t0, t1 = tr['t0'], tr['t1']
+    sc = an.get('scope') or {}
+    # نافذة الجلسة الكاملة (القياس الميداني) — الأثر المنشور مقتصر على مقطع الممر.
+    s0, s1 = sc.get('session_t0', t0), sc.get('session_t1', t1)
 
     detail = a['detail']
     field_m = sum(d['field_m'] for d in detail)
@@ -63,17 +66,24 @@ def build():
         })
 
     vid = os.path.join(ROOT, 'media', 'anas_trip.mp4')
-    vsec = 88.08
-    span = t1 - t0
+    vsec = 44.04
+    try:
+        import subprocess
+        vsec = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
+            'format=duration', '-of', 'default=nw=1:nk=1', vid]).decode().strip())
+    except Exception:
+        pass
+    span = t1 - t0              # مدة مقطع الممر المعروض
+    sspan = s1 - s0             # مدة جلسة القياس كاملة
     out = {
         'kind': 'field_validation',
-        'as_of': dt.datetime.utcfromtimestamp(t0 + TZ).date().isoformat(),
+        'as_of': dt.datetime.utcfromtimestamp(s0 + TZ).date().isoformat(),
         'session': {
-            'date_utc': dt.datetime.utcfromtimestamp(t0).strftime('%Y-%m-%d'),
-            'window_utc': [dt.datetime.utcfromtimestamp(t0).strftime('%H:%M:%SZ'),
-                           dt.datetime.utcfromtimestamp(t1).strftime('%H:%M:%SZ')],
-            'window_local': [dt.datetime.utcfromtimestamp(t0 + TZ).strftime('%H:%M:%S'),
-                             dt.datetime.utcfromtimestamp(t1 + TZ).strftime('%H:%M:%S')],
+            'date_utc': dt.datetime.utcfromtimestamp(s0).strftime('%Y-%m-%d'),
+            'window_utc': [dt.datetime.utcfromtimestamp(s0).strftime('%H:%M:%SZ'),
+                           dt.datetime.utcfromtimestamp(s1).strftime('%H:%M:%SZ')],
+            'window_local': [dt.datetime.utcfromtimestamp(s0 + TZ).strftime('%H:%M:%S'),
+                             dt.datetime.utcfromtimestamp(s1 + TZ).strftime('%H:%M:%S')],
             'rate_hz': 1,
             'points': a['points'],
             'vehicle': 'Mazda CX-5 2024',
@@ -105,10 +115,10 @@ def build():
             {'value': round(a['field_kmh'], 1), 'unit': 'كم/س',
              'label': 'متوسط سرعة المركبة على المقاطع المقارَنة',
              'foot': 'المسافة ÷ الزمن من السجل نفسه — لا من عدّاد المركبة'},
-            {'value': round(span / 3600.0, 1), 'unit': 'ساعة',
-             'label': 'مدة القياس الميداني على الممر',
-             'foot': '{:,} نقطة متصلة بتردد 1 هرتز في جلسة قياس واحدة · {} دقيقة'.format(
-                 a['points'], int(round(span / 60.0)))},
+            {'value': round(sspan / 3600.0, 1), 'unit': 'ساعة',
+             'label': 'مدة جلسة القياس الميداني',
+             'foot': '{:,} نقطة في الجلسة كاملة · مقطع المرور على الممر {:,} نقطة خلال {:.1f} دقيقة'.format(
+                 a['points'], tr['n'], span / 60.0)},
         ],
         'stretches': stretches,
         'totals': {
@@ -134,10 +144,17 @@ def build():
                 tm['err_time_median_abs_pct']),
             'المطابقة تقيس طول المسار على الشبكة وانحراف نقاطه عنها؛ المسار بين تقاطعين قد يختلف '
             'داخل الشبكة دون أن يتغير الطول الكلي.',
+            'الأثر المنشور (points_anas.csv وخريطة الديمو والفيديو) مقتصر على مقطع العبور على طريق أنس بن مالك: '
+            '{:,} نقطة من {} إلى {} ({:.2f} كم · {:.1f} دقيقة). أرقام الدقة أعلاه تخصّ الجلسة كاملة ({:,} نقطة) ولا تتغيّر.'.format(
+                tr['n'],
+                dt.datetime.utcfromtimestamp(t0 + TZ).strftime('%H:%M:%S'),
+                dt.datetime.utcfromtimestamp(t1 + TZ).strftime('%H:%M:%S'),
+                sc.get('pass_km', 0.0), span / 60.0, a['points']),
         ],
         'evidence': [
             {'file': 'points_anas.csv', 'bytes': sz(CSV), 'sha16': sha16(CSV) if os.path.exists(CSV) else '',
-             'what': '{:,} نقطة GPS/FIX بتردد 1 هرتز لجولة الطريق كاملة'.format(a['points'])},
+             'what': '{:,} نقطة GPS/FIX بتردد 1 هرتز لمقطع العبور على طريق أنس بن مالك ({:.2f} كم)'.format(
+                 tr['n'], sc.get('pass_km', 0.0))},
             {'file': 'ACCURACY_ANAS.json', 'bytes': sz(ACC), 'sha16': sha16(ACC),
              'what': 'مخرَج المطابقة: انحراف كل مقطع وطول الشبكة المقابل'},
             {'file': 'fcd.xml (SUMO)', 'bytes': 0, 'sha16': '',
