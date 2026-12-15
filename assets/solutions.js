@@ -279,6 +279,22 @@
       "python build/apply_canon600.py — تاريخ التوليد " + d.generated.slice(0, 10);
   }
 
+  // Bidi guard: a leading + or ± next to digits inside RTL text flips to the wrong side.
+  // Wrap such signed tokens with LRM so +1,985 reads +1,985 and not 1,985+.
+  var L_='\u200e';
+  function fixB(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), t, p = root.parentNode;
+    while ((t = w.nextNode())) {
+      var pn = t.parentNode && t.parentNode.nodeName;
+      if (pn === "SCRIPT" || pn === "STYLE" || pn === "TEXTAREA") continue;
+      var s = t.data, o = s;
+      s = s.replace(/([+±])(?=\d)/g, L_ + "$1" + L_);
+      s = s.replace(/(\d)([+±])/g, "$1" + L_ + "$2" + L_);
+      if (s !== o) t.data = s;
+    }
+  }
+
   function openTab(tries) {
     var m = (location.hash || "").replace("#", "");
     if (!m || (tries | 0) > 20) return;
@@ -294,7 +310,11 @@
     openTab();
     fetch("data/solutions.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(render)
+      .then(function (d) {
+        render(d);
+        fixB(document.body);
+        setTimeout(function () { fixB(document.body); }, 250);
+      })
       .catch(function (e) { document.title = "SOLERR " + e.message; });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
