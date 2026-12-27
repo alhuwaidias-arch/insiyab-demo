@@ -1,0 +1,15 @@
+/* Insiyab — English layer tweaks (page is LTR). Nothing here changes the Arabic page. */
+.svc-try a{
+  text-align:start; padding:14px 16px; border:1px solid var(--line); border-radius:12px;
+  background:rgba(255,255,255,.015); display:block; transition:.15s; text-decoration:none; color:inherit;
+}
+.svc-try a:hover{border-color:rgba(125,182,220,.5); background:rgba(58,133,184,.09); transform:translateY(-1px)}
+.svc-try a b{display:block; font-size:14px; font-weight:650; margin-bottom:3px; color:var(--ink)}
+.svc-try a span{display:block; color:var(--muted); font-size:12.5px; line-height:1.7}
+/* LTR shell: the stylesheet assumes RTL, so anchor the tab strip to the left and keep the clock on one line */
+.app2 nav.tabs{margin-inline-start:0}
+.tabs a.btn{white-space:nowrap; align-self:center; flex:0 0 auto; margin:0 6px 0 4px; padding:3px 10px; font-size:12.5px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none}
+.tabs a.btn:hover{color:var(--ink); border-color:rgba(125,182,220,.5)}
+.app2 .clock small{white-space:nowrap}
+.app2 #view-solutions .note{direction:ltr}
+.app2 #view-solutions .stbl th.n, .app2 #view-solutions .stbl td.n{text-align:end}

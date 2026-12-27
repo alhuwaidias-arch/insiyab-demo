@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insiyab · Service demo — Anas Bin Malik Road, Riyadh: from measurement to decision</title>
+<meta name="description" content="Insiyab service demo: a junction-closure decision measured on a calibrated simulation network built from a field survey on Anas Bin Malik Road, Riyadh — measure, calibrate, compare, decide on the same criteria.">
+<script>window.addEventListener("error",function(e){document.title="JSERR "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno;});</script>
+<link rel="stylesheet" href="assets/style.css?v=1b162a">
+<link rel="stylesheet" href="assets/ui.css?v=612a">
+<link rel="stylesheet" href="assets/service.css?v=20261205a">
+<link rel="stylesheet" href="assets/en.css?v=20261227d">
+</head>
+<body class="app2">
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">⇄</span>
+    <div><b>Insiyab</b><small>Road decisions on measured data · Riyadh</small></div>
+  </div>
+  <div class="chips">
+    <span class="chip live"><span class="dot"></span>Engine live</span>
+    <span class="chip">SUMO <b class="ltr">1.27.0</b></span>
+    <span class="chip">Network <b class="ltr" id="chip-edges">—</b> edges · scope <b class="ltr" id="chip-scope">—</b></span>
+    <span class="chip">Survey <b class="ltr">14/11/2026</b> · Results <b class="ltr" id="chip-time">—</b></span>
+    <span class="chip">Teleport <b class="ltr">600 s</b></span>
+  </div>
+  <div class="clock"><b class="ltr" id="clock">--:--:--</b><small>Riyadh clock · UTC+3</small></div>
+  <a class="logo" href="https://infiradev.com" target="_blank" rel="noopener" aria-label="INFIRAD">
+    <img src="assets/infirad-logo-w.png" alt="INFIRAD">
+  </a>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-view="service" aria-selected="true">Service</button>
+  <button role="tab" data-view="solutions" aria-selected="false">Compare options</button>
+  <span class="spacer">One complete case: Anas Bin Malik Road and its surroundings</span>
+  <a class="btn ghost" href="index.html">العربية · Arabic</a>
+</nav>
+
+<div class="prob">
+  <span class="k">What we are trying to do</span>
+  <p>Close the junction of <b>Anas Bin Malik Road</b> with <b>Prince Turki bin Abdulaziz Al Awwal Road</b> — because road-development works there require the closure. We simulate the closure <b>before it happens</b> on a corridor network calibrated to a field survey, and answer one question: <b>where does the delay go?</b> How much does the delay grow on the corridor, which neighbouring streets take it, and is there a cheaper arrangement than a full closure.</p>
+</div>
+
+<main>
+  <!-- ═══ Service ═══ -->
+  <section class="view on" id="view-service">
+    <div class="svc-wrap">
+
+      <header class="svc-hero">
+        <p class="svc-kick">Service demo · one complete case</p>
+        <h1>One road decision, measured on a whole network</h1>
+        <p class="svc-lead">
+          Everything on this page comes from a field survey on <b>Anas Bin Malik Road</b>, Riyadh, on
+          <b class="ltr">14/11/2026</b>: a device mounted in a vehicle records position and speed every second, and the network
+          the records are matched onto is extracted from the Riyadh network itself (<b class="ltr edges-count">—</b> edges).
+        </p>
+        <p class="svc-lead">
+          The question we answer here: if the Anas junction with Prince Turki bin Abdulaziz Al Awwal Road closes, <b>where does the delay go?</b>
+          How much does the delay grow on the corridor? Which neighbouring streets take the pressure? And is there a cheaper arrangement than a full closure?
+        </p>
+        <div class="svc-acts">
+          <button class="btn primary" data-goto="solutions">Compare the options</button>
+          <a class="btn ghost" href="https://infiradev.com/projects/insiyab/" target="_blank" rel="noopener">Service page on the INFIRAD site →</a>
+        </div>
+      </header>
+
+      <h2 class="svc-h2">Four questions we sell the answer to</h2>
+      <p class="svc-sub">This demo works on the third. The same method covers the other three; what changes is the data required and the size of the network.</p>
+      <div class="svc-cards">
+        <article class="svc-card">
+          <span class="svc-n">01</span>
+          <h3>Where is the bottleneck, really?</h3>
+          <p>A delay map at edge level and a ranking of the streets that carry the effect — not “traffic is bad”, but a number on a named street.</p>
+          <dl>
+            <dt>Input</dt><dd>A named corridor or a repeated complaint</dd>
+            <dt>Output</dt><dd>A ranked set of causes and intervention points</dd>
+          </dl>
+        </article>
+        <article class="svc-card">
+          <span class="svc-n">02</span>
+          <h3>Which option costs least?</h3>
+          <p>Three to five options on the same demand, measured on the same criteria: trip time, delay, how fairly it is spread.</p>
+          <dl>
+            <dt>Input</dt><dd>Proposed options or a design constraint</dd>
+            <dt>Output</dt><dd>A comparison and a written recommendation</dd>
+          </dl>
+        </article>
+        <article class="svc-card is-now">
+          <span class="svc-n">03 · this demo</span>
+          <h3>If it closes, where does the pressure move?</h3>
+          <p>A junction or a segment closed: the added delay, the streets that receive it, and the detour that recovers the least of it.</p>
+          <dl>
+            <dt>Input</dt><dd>The closure window and its limits</dd>
+            <dt>Output</dt><dd>A detour plan and an impact estimate</dd>
+          </dl>
+        </article>
+        <article class="svc-card">
+          <span class="svc-n">04</span>
+          <h3>What does a new project add to the network?</h3>
+          <p>The demand generated by a development, its effect on nearby junctions, and the mitigation conditions.</p>
+          <dl>
+            <dt>Input</dt><dd>Land uses and project capacity</dd>
+            <dt>Output</dt><dd>Impact and mitigation conditions</dd>
+          </dl>
+        </article>
+      </div>
+
+      <h2 class="svc-h2">The answer is only as accurate as the data — no exaggeration</h2>
+      <p class="svc-sub">The method is the same at all three levels. What changes is what is measured against what is estimated, and the error margin we state with the number.</p>
+      <div class="svc-levels">
+        <div class="svc-lv">
+          <b>Level one</b>
+          <h3>Open network + estimates</h3>
+          <p>Good for screening: which corridor deserves measuring first? Directional results, never presented as an absolute number.</p>
+        </div>
+        <div class="svc-lv is-now">
+          <b>Level two · shown here</b>
+          <h3>Field measurement on the corridor</h3>
+          <p>A vehicle fitted with a 1 Hz logger, then the network calibrated on the measured time. Matching accuracy is published with the result.</p>
+        </div>
+        <div class="svc-lv">
+          <b>Level three</b>
+          <h3>Live feed from your own sources</h3>
+          <p>Permanent counters, a fleet interface or signal data: hourly measured demand, day-to-day operation, and monitoring after implementation.</p>
+        </div>
+      </div>
+      <p class="svc-note">
+        Level three is not bought apart from its source: we connect it to your sources or set a counting plan that fits the size of the decision.
+        What we do not have data for, we do not claim to measure.
+      </p>
+
+      <h2 class="svc-h2">Try the case yourself</h2>
+      <div class="svc-try">
+        <button data-goto="solutions"><b>Simulated options</b><span>Full closure against detour against local treatment</span></button>
+        <a href="index.html" target="_blank" rel="noopener"><b>Arabic interface</b><span>The full demo: live map, trips, field validation</span></a>
+      </div>
+
+      <div class="svc-cta">
+        <div>
+          <h3>Have a corridor, a closure or a development?</h3>
+          <p>We start with one question: the decision you want to prove before it happens. We answer with a first look at scope and the data required.</p>
+        </div>
+        <div class="svc-acts">
+          <a class="btn primary" href="https://wa.me/966557748982" target="_blank" rel="noopener">Request a first assessment</a>
+          <a class="btn ghost" href="https://infiradev.com/projects/insiyab/" target="_blank" rel="noopener">Full service</a>
+        </div>
+      </div>
+
+      <p class="svc-foot">INFIRAD Consulting Engineering · Riyadh · SUMO 1.27.0 engine · no back-end server and no external calls</p>
+    </div>
+  </section>
+
+  <!-- ═══ Compare options (figures read from data/solutions.json) ═══ -->
+  <section class="view" id="view-solutions">
+    <div class="head">
+      <div>
+        <h1>Options — four arms, one measurement</h1>
+        <p>Each option ran on the same corridor network with the same demand, five times. The comparison is on delay hours in the peak window (4 hours) — not on opinion.</p>
+      </div>
+      <span class="pill" id="sol-pill">—</span>
+    </div>
+
+    <div class="sol-banner" id="sol-banner"></div>
+
+    <div class="arms" id="sol-arms"></div>
+
+    <div class="solrow">
+      <div class="card">
+        <h3>Density — where does the delay accumulate?</h3>
+        <div id="sol-density">…</div>
+      </div>
+      <div class="card">
+        <h3>Reference — full closure against what was applied</h3>
+        <div id="sol-model">…</div>
+      </div>
+    </div>
+
+    <div class="solrow solrow-2">
+      <div class="card chosen">
+        <h3>Applied on the ground — how it works</h3>
+        <div id="sol-chosen">…</div>
+      </div>
+      <div class="card">
+        <h3>Agent recommendations</h3>
+        <div id="sol-recs">…</div>
+      </div>
+    </div>
+
+    <div class="card test">
+      <h3>How each option was tested</h3>
+      <div class="tgrid" id="sol-test">…</div>
+    </div>
+
+    <p class="note" id="sol-src"></p>
+  </section>
+</main>
+
+<footer class="brandbar">
+  <span class="bb-l"><b>Prototype</b> for the Insiyab project — INFIRAD Engineering</span>
+  <span class="bb-c">INFIRAD Consulting Engineering · CR 7055458603 · Riyadh, Al Malqa · infiradev.com</span>
+  <span class="bb-r">Insiyab service demo · Anas Bin Malik Road case — survey 14/11/2026</span>
+</footer>
+
+<script src="assets/en.js?v=20261227b" defer></script>
+<script src="assets/solutions_en.js?v=20261227b" defer></script>
+</body>
+</html>
